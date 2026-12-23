@@ -36,7 +36,7 @@ export function createAgents(options = {}) {
   });
   return {
     fixer: async (issue, worktree) => {
-      const prompt = `Make the smallest behaviour-preserving fix for ${issue.file} line ${issue.line}, rule ${issue.rule}: ${issue.message}. Fix every instance of that rule in this one file. Do not run commands or touch tests.`;
+      const prompt = `Fix ${issue.library} in ${issue.file}, operation ${issue.operation}. Evidence: ${JSON.stringify(issue.evidence)}. ${issue.message}. For EVERY save path in this library's files, leave complete old or complete new data if killed at any moment: write to a uniquely named temp file in the same directory, flush, then rename over target. Preserve permissions, symlink targets, errors, options, public API, sync/async behaviour; remove temp on failure; leftover temp files must not confuse startup (node-persist parses every directory file); the temp name must not end in a way the library would load as data. Keep jsonfile's custom fs option working when fs lacks rename (fall back to the old way). SonarQube must find no new bugs; no floating promises. No dependencies; small readable functions; edit only libraries/${issue.library}/; do not run commands.${issue.previousReason ? ` Previous rejection: ${issue.previousReason}` : ""}`;
       return runTirion(prompt, { ...options, mode: "build", cwd: worktree });
     },
     reporter: async (facts) => {

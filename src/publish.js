@@ -2,12 +2,12 @@ import { run } from "./steps.js";
 
 const git = (args, cwd) => run("git", args, { cwd });
 const gh = (args, cwd) => run(process.env.GH_BIN || "gh", args, { cwd });
-export async function publishJob({ worktree, job, sessionId, repo }) {
+export async function publishJob({ worktree, job, sessionId, repo, body }) {
   const cwd = worktree;
   const status = await git(["status", "--porcelain"], cwd);
   if (status.trim()) {
-    await git(["add", "--", "patient"], cwd);
-    await git(["commit", "-m", `Fix ${job.issue.rule}`, "-m", `Fixed-by: Tirion (session ${sessionId || "unknown"})`], cwd);
+    await git(["add", "--", "libraries"], cwd);
+    await git(["commit", "-m", `Keep ${job.issue.library} data safe when killed mid-save`, "-m", `Fixed-by: Tirion (session ${sessionId || "unknown"})`], cwd);
   }
   const sha = (await git(["rev-parse", "HEAD"], cwd)).trim();
   const branch = (await git(["branch", "--show-current"], cwd)).trim();
@@ -15,7 +15,7 @@ export async function publishJob({ worktree, job, sessionId, repo }) {
   let pr;
   try { pr = JSON.parse(await gh(["pr", "view", branch, "--json", "number,url,headRefOid"], cwd)); }
   catch {
-    await gh(["pr", "create", "--repo", repo, "--head", branch, "--title", `Fix ${job.issue.rule}`, "--body", `Automated fix for ${job.issue.key}.\n\nFixed-by: Tirion (session ${sessionId || "unknown"})`], cwd).catch(() => {});
+    await gh(["pr", "create", "--repo", repo, "--head", branch, "--title", `Keep ${job.issue.library} data safe when killed mid-save`, "--body", body || `${job.issue.library} now preserves data when a save is interrupted.\n\n| case | before | after |\n| --- | --- | --- |\n${(job.before || []).map((item) => { const after = (job.after || []).find((entry) => entry.caseId === item.caseId); return `| ${item.caseId} | ${item.lost} of ${item.kills} | ${after?.lost || 0} of ${after?.kills || 0} |`; }).join("\n")}\n\nFixed-by: Tirion (session ${sessionId || "unknown"})`], cwd).catch(() => {});
     pr = JSON.parse(await gh(["pr", "view", branch, "--json", "number,url,headRefOid"], cwd));
   }
   return { sha, branch, prNumber: pr.number, prUrl: pr.url };
@@ -38,7 +38,7 @@ export async function gateForCommit({ sonar, prNumber, sha, sleepImpl = (ms) => 
     } catch (error) {
       await log("gate", `network error while polling PR ${prNumber}: ${error.message}`);
     }
-    await log("gate", `waiting for PR ${prNumber} quality gate`);
+    if (polls === 1 || polls % 6 === 0) await log("gate", `waiting for PR ${prNumber} quality gate`);
     await sleepImpl(Math.min(20_000, Math.max(0, timeoutMs - (Date.now() - started))));
   }
   return { passed: false, reason: "quality gate did not pass for the pushed commit before timeout" };
