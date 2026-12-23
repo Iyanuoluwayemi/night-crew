@@ -36,7 +36,7 @@ export async function inspectDiff(worktree, root = process.cwd(), library) {
 export async function stopOrphanProcesses(worktree, { waitMs = 5_000 } = {}) {
   const listing = await run("ps", ["-axo", "pid=,command="]);
   const pids = listing.split("\n").flatMap((line) => {
-    const match = line.trim().match(/^(\d+)\s+(.*)$/);
+    const match = line.trim().match(/^(\d+)\s(.*)$/);
     return match && match[2].includes(worktree) && Number(match[1]) !== process.pid ? [Number(match[1])] : [];
   });
   for (const pid of pids) {
