@@ -1,16 +1,16 @@
 {
-  "name": "night-crew",
+  "name": "blackout-night-crew",
   "version": "0.1.0",
   "private": true,
-  "description": "AI agents that pay down SonarQube tech debt overnight. Written by Tirion, run on Omega.",
+  "description": "AI agents that kill real libraries mid-save overnight, find the ones that lose your data, and fix them. Built with Tirion, run on Omega.",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
-    "test:patient": "mocha --ui=qunit patient/tests",
+    "test": "node --test --test-timeout=120000 test/*.test.js",
+    "blackout": "node bin/blackout.js",
     "start": "node bin/night-crew.js start"
   },
   "dependencies": {
