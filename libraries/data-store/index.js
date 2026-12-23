@@ -285,7 +285,52 @@ class Store {
 
   writeFile() {
     utils.mkdir(path.dirname(this.path));
-    fs.writeFileSync(this.path, this.json(), { mode: 0o0600 });
+
+    const target = this.writeTarget();
+    const directory = path.dirname(target);
+    const basename = path.basename(target);
+    const temp = path.join(directory, `.${basename}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`);
+    let descriptor;
+
+    try {
+      let mode = 0o0600;
+      try {
+        mode = fs.statSync(target).mode & 0o7777;
+      } catch (err) {
+        if (err.code !== 'ENOENT') throw err;
+      }
+
+      descriptor = fs.openSync(temp, 'wx', mode);
+      fs.writeFileSync(descriptor, this.json());
+      fs.fchmodSync(descriptor, mode);
+      fs.fsyncSync(descriptor);
+      fs.closeSync(descriptor);
+      descriptor = undefined;
+      fs.renameSync(temp, target);
+    } catch (err) {
+      if (descriptor !== undefined) fs.closeSync(descriptor);
+      utils.tryUnlink(temp);
+      throw err;
+    }
+  }
+
+  writeTarget() {
+    try {
+      return fs.realpathSync(this.path);
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+    }
+
+    try {
+      if (fs.lstatSync(this.path).isSymbolicLink()) {
+        const link = fs.readlinkSync(this.path);
+        return path.resolve(path.dirname(this.path), link);
+      }
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;
+    }
+
+    return this.path;
   }
 
   /**
