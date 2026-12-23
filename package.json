@@ -10,7 +10,8 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "test:patient": "mocha --ui=qunit patient/tests"
+    "test:patient": "mocha --ui=qunit patient/tests",
+    "start": "node bin/night-crew.js start"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.9.0",
