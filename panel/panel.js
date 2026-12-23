@@ -199,7 +199,7 @@ const snapshot = $("snapshot");
 if (snapshot) {
   render(JSON.parse(snapshot.textContent));
 } else {
-  poll();
+  await poll();
   setInterval(poll, 5000);
 }
 

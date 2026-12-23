@@ -31,8 +31,80 @@ function firstSentence(value) {
   }
   const sentence = text.slice(0, end).trim();
   if (sentence.length <= 160) return sentence;
-  const shortened = sentence.slice(0, 159).replace(/\s+\S*$/, "").trimEnd();
-  return `${shortened}…`;
+  const cut = sentence.slice(0, 159);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${cut.slice(0, lastSpace > 0 ? lastSpace : cut.length).trimEnd()}…`;
+}
+
+function splitOnce(text, separator) {
+  const index = text.indexOf(separator);
+  return index < 0 ? [text, ""] : [text.slice(0, index), text.slice(index + separator.length)];
+}
+
+function describeScout(message) {
+  const [library, operation] = message.replace("chose ", "").split(":");
+  return message.startsWith("chose ") && operation ? `Chose ${library} ${operation} to fix next` : "";
+}
+
+function describeFixer(message) {
+  const [, rest] = splitOnce(message, "finished its fix for ");
+  return rest ? `Tirion finished a fix for ${rest.split(" ")[0]}` : "";
+}
+
+function describeCheck(message) {
+  return message.includes("library attacks passed")
+    ? "The fix survived every kill and passed the tests"
+    : `Checks refused the fix: ${firstSentence(message)}`;
+}
+
+function describeReviewer(message) {
+  if (message.startsWith("approved")) return "Reviewer approved the fix";
+  return message.startsWith("rejected") ? `Reviewer refused the fix: ${firstSentence(splitOnce(message, ": ")[1])}` : "";
+}
+
+function describeGate(message) {
+  if (message.startsWith("OK")) return "SonarQube's gate passed";
+  return message.startsWith("failed") ? "SonarQube's gate failed" : "";
+}
+
+function describeSettle(message) {
+  if (message.startsWith("merged")) return "Merged into main";
+  const [, reason] = splitOnce(message, "rejected — check: ");
+  return reason ? "Checks refused the fix, so it was not published" : "";
+}
+
+function describeBreaker(message) {
+  const [, result] = splitOnce(message, "at every kill point: ");
+  return result ? `Killed every library at every step: ${result}` : "";
+}
+
+function describeSoak(message) {
+  const [round, rest] = splitOnce(message, ": ");
+  const [kills, result] = splitOnce(rest, ": ");
+  return result ? `Random ${round}: ${kills.split(" on ")[0]}, ${result.split(" — ")[0]}` : "";
+}
+
+function describeShift(message) {
+  if (message.includes("picked up again")) return "Picked up again after a crash";
+  if (message.startsWith("shift ended")) return "Shift ended";
+  return message.startsWith("shift started") ? "Shift started" : "";
+}
+
+const describers = {
+  scout: describeScout, fixer: describeFixer, check: describeCheck, reviewer: describeReviewer,
+  publish: message => message.startsWith("https://") ? "Opened a pull request" : "",
+  gate: describeGate, settle: describeSettle, breaker: describeBreaker, soak: describeSoak, shift: describeShift
+};
+
+function toEvent(line) {
+  const [time, rest] = splitOnce(clean(line), " ");
+  const [source, raw] = splitOnce(rest, ": ");
+  const message = raw.startsWith("job ") ? splitOnce(raw, ": ")[1] : raw;
+  const text = Object.hasOwn(describers, source) ? describers[source](message) : "";
+  if (!text) return null;
+  const event = { time, text, kind: source };
+  if (source === "publish") event.url = message.split(" ")[0];
+  return event;
 }
 
 export function panelData(state = {}, logLines = [], status = {}) {
@@ -57,52 +129,8 @@ export function panelData(state = {}, logLines = [], status = {}) {
   const now = sum(currentRows);
   const events = [];
   for (const line of [...(Array.isArray(logLines) ? logLines : [])].reverse()) {
-    const match = clean(line).match(/^(\S+)\s+([^:]+):\s*(.*)$/);
-    if (!match) continue;
-    const [, time, source, raw] = match;
-    const message = raw.replace(/^job [^:]+:\s*/, "");
-    let text = "";
-    if (source === "scout") {
-      const chosen = message.match(/chose\s+(\S+):(\S+):/i);
-      if (chosen) text = `Chose ${chosen[1]} ${chosen[2]} to fix next`;
-    } else if (source === "fixer") {
-      const fixed = message.match(/finished its fix for ([^\s(]+)/i);
-      if (fixed) text = `Tirion finished a fix for ${fixed[1]}`;
-    } else if (source === "check") {
-      text = /library attacks passed/i.test(message)
-        ? "The fix survived every kill and passed the tests"
-        : `Checks refused the fix: ${firstSentence(message)}`;
-    } else if (source === "reviewer" && /rejected/i.test(message)) {
-      text = `Reviewer refused the fix: ${firstSentence(message.replace(/^rejected:?\s*/i, ""))}`;
-    } else if (source === "reviewer" && /approved/i.test(message)) {
-      text = "Reviewer approved the fix";
-    } else if (source === "pull") {
-      const url = message.match(/https:\/\/\S+/i);
-      if (url) text = "Opened a pull request";
-    } else if (source === "sonar" && /failed/i.test(message)) {
-      text = "SonarQube's gate failed";
-    } else if (source === "sonar" && /\bOK\b|passed/i.test(message)) {
-      text = "SonarQube's gate passed";
-    } else if (source === "settle" && /\bmerged\b/i.test(message)) {
-      text = "Merged into main";
-    } else if (source === "breaker") {
-      const kills = message.match(/\d+ of \d+ kills lost data/i);
-      if (kills) text = `Killed every library at every step: ${kills[0]}`;
-    } else if (source === "soak") {
-      const round = message.match(/(?:round\s*)?(\d+).*?(\d+)\s*kills?.*?(\d+)\s+lost/i);
-      const survived = message.match(/(?:round\s*)?(\d+).*?(\d+)\s*kills?.*?(?:all survived|survived)/i);
-      if (round) text = `Random round ${round[1]}: ${round[2]} kills, ${round[3]} lost`;
-      else if (survived) text = `Random round ${survived[1]}: ${survived[2]} kills, all survived`;
-    } else if (source === "shift") {
-      if (/picked up|resume/i.test(message)) text = "Picked up again after a crash";
-      else if (/ended/i.test(message)) text = "Shift ended";
-      else if (/started/i.test(message)) text = "Shift started";
-    }
-    if (text) {
-      const event = { time, text: firstSentence(text), kind: source };
-      if (source === "pull") event.url = message.match(/https:\/\/\S+/i)[0];
-      events.push(event);
-    }
+    const event = toEvent(line);
+    if (event) events.push(event);
     if (events.length === 12) break;
   }
   const totals = state.soakTotals || {};

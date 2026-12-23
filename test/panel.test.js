@@ -64,11 +64,11 @@ test("events use only the required summaries and newest-first order", () => {
     "2026-01-01T00:04:00Z check: job a: tests passed; library attacks passed",
     "2026-01-01T00:05:00Z reviewer: job a: rejected: `options.flag` retains its behavior. More detail.",
     "2026-01-01T00:06:00Z reviewer: job b: approved",
-    "2026-01-01T00:07:00Z pull: job a: https://example.test/pull/1",
-    "2026-01-01T00:08:00Z sonar: gate OK",
-    "2026-01-01T00:09:00Z sonar: gate failed",
+    "2026-01-01T00:07:00Z publish: job a: https://example.test/pull/1",
+    "2026-01-01T00:08:00Z gate: job a: OK",
+    "2026-01-01T00:09:00Z gate: job a: failed — new_reliability_rating: 3",
     "2026-01-01T00:10:00Z settle: job a: merged",
-    "2026-01-01T00:11:00Z soak: random round 3: 40 kills, all survived",
+    "2026-01-01T00:11:00Z soak: round 3: 40 kills on jsonfile writeFile: all survived — a quiet hour",
     "2026-01-01T00:12:00Z workflow: job a step 1: ignored"
   ];
   const events = panelData({}, lines).events;
@@ -125,9 +125,9 @@ test("server serves fixed paths and fonts and retains the last complete answer",
 
 test("shift and lost-soak events use the required sentences and missing state waits", async () => {
   const events = panelData({}, [
-    "2026-01-01T00:00:00Z shift: shift picked up again after crash",
+    "2026-01-01T00:00:00Z shift: shift picked up again after a stop 2026",
     "2026-01-01T00:01:00Z shift: shift ended",
-    "2026-01-01T00:02:00Z soak: random round 3: 40 kills, 2 lost"
+    "2026-01-01T00:02:00Z soak: round 3: 40 kills on jsonfile writeFile: 2 lost — a quiet hour"
   ]).events;
   assert.deepEqual(events.map(event => event.text), [
     "Random round 3: 40 kills, 2 lost",
