@@ -1,0 +1,1772 @@
+{
+  "startedAt": "2026-12-23T12:06:49.392Z",
+  "endAt": "2026-12-23T18:12:49.392Z",
+  "finishedAt": "2026-12-23T18:12:55.147Z",
+  "nowDoing": "the shift is over",
+  "before": {
+    "kills": 57,
+    "survived": 26,
+    "lost": 31
+  },
+  "current": {
+    "kills": 66,
+    "survived": 44,
+    "lost": 22
+  },
+  "after": {
+    "kills": 66,
+    "survived": 44,
+    "lost": 22
+  },
+  "soakTotals": {
+    "kills": 8120,
+    "survived": 5812,
+    "lost": 2308
+  },
+  "soaks": [
+    {
+      "at": "2026-12-23T14:43:35.369Z",
+      "round": 1,
+      "seed": 414346978,
+      "caseIds": [
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync"
+      ],
+      "why": "deterministic fallback",
+      "kills": 120,
+      "survived": 66,
+      "lost": 54
+    },
+    {
+      "at": "2026-12-23T14:53:53.264Z",
+      "round": 2,
+      "seed": 414346979,
+      "caseIds": [
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync"
+      ],
+      "why": "These case IDs are in the supplied history and known list.",
+      "kills": 120,
+      "survived": 66,
+      "lost": 54
+    },
+    {
+      "at": "2026-12-23T15:04:26.164Z",
+      "round": 3,
+      "seed": 414346980,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "The two history entries repeat the same three cases; choose other known case IDs.",
+      "kills": 320,
+      "survived": 252,
+      "lost": 68
+    },
+    {
+      "at": "2026-12-23T15:14:41.665Z",
+      "round": 4,
+      "seed": 414346981,
+      "caseIds": [
+        "simple-json-db:set"
+      ],
+      "why": "This known case has not appeared in the supplied history.",
+      "kills": 40,
+      "survived": 24,
+      "lost": 16
+    },
+    {
+      "at": "2026-12-23T15:25:16.312Z",
+      "round": 5,
+      "seed": 414346982,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "This set had the highest kills in the supplied history (320).",
+      "kills": 320,
+      "survived": 252,
+      "lost": 68
+    },
+    {
+      "at": "2026-12-23T15:36:00.059Z",
+      "round": 6,
+      "seed": 414346983,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "This set had the highest kills in the supplied history (320), with 68 lost.",
+      "kills": 480,
+      "survived": 352,
+      "lost": 128
+    },
+    {
+      "at": "2026-12-23T15:46:48.622Z",
+      "round": 7,
+      "seed": 414346984,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "Case 6 has the highest reported kills (480) and includes only known case IDs.",
+      "kills": 480,
+      "survived": 344,
+      "lost": 136
+    },
+    {
+      "at": "2026-12-23T15:57:31.095Z",
+      "round": 8,
+      "seed": 414346985,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "This known set achieved the highest recorded kills (480) in history.",
+      "kills": 480,
+      "survived": 368,
+      "lost": 112
+    },
+    {
+      "at": "2026-12-23T16:08:08.673Z",
+      "round": 9,
+      "seed": 414346986,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "This full known set appeared in rounds 6–8 and yielded the highest kills (480), consistently outperforming smaller sets.",
+      "kills": 480,
+      "survived": 312,
+      "lost": 168
+    },
+    {
+      "at": "2026-12-23T16:18:46.726Z",
+      "round": 10,
+      "seed": 4254821774,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "This full set achieved the highest recorded kills (480) in cases 6–9.",
+      "kills": 480,
+      "survived": 360,
+      "lost": 120
+    },
+    {
+      "at": "2026-12-23T16:29:25.259Z",
+      "round": 11,
+      "seed": 4254821775,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These known cases appeared together in the most recent history and had the highest recorded kills (480).",
+      "kills": 480,
+      "survived": 376,
+      "lost": 104
+    },
+    {
+      "at": "2026-12-23T16:40:04.522Z",
+      "round": 12,
+      "seed": 4254821776,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "The full set was repeatedly used in rounds 6–11 and is entirely within the known case IDs.",
+      "kills": 480,
+      "survived": 352,
+      "lost": 128
+    },
+    {
+      "at": "2026-12-23T16:50:46.317Z",
+      "round": 13,
+      "seed": 4254821777,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These are the known case IDs repeatedly selected in the most recent history entries.",
+      "kills": 480,
+      "survived": 336,
+      "lost": 144
+    },
+    {
+      "at": "2026-12-23T17:01:25.552Z",
+      "round": 14,
+      "seed": 4254821778,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These are the supplied known case IDs, and they were consistently selected in the recent history.",
+      "kills": 480,
+      "survived": 320,
+      "lost": 160
+    },
+    {
+      "at": "2026-12-23T17:12:05.684Z",
+      "round": 15,
+      "seed": 4254821779,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These are the known case IDs repeated across the supplied history, and they achieved the highest recorded kills.",
+      "kills": 480,
+      "survived": 320,
+      "lost": 160
+    },
+    {
+      "at": "2026-12-23T17:22:45.623Z",
+      "round": 16,
+      "seed": 4254821780,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "All 12 known case IDs appear in every history entry; selecting the full repeated set preserves the established coverage.",
+      "kills": 480,
+      "survived": 304,
+      "lost": 176
+    },
+    {
+      "at": "2026-12-23T17:33:27.247Z",
+      "round": 17,
+      "seed": 4254821781,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These are the known case IDs used consistently across the supplied history, with 480 kills in every run.",
+      "kills": 480,
+      "survived": 320,
+      "lost": 160
+    },
+    {
+      "at": "2026-12-23T17:44:06.536Z",
+      "round": 18,
+      "seed": 4254821782,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These are the known case IDs repeated in every supplied history entry.",
+      "kills": 480,
+      "survived": 360,
+      "lost": 120
+    },
+    {
+      "at": "2026-12-23T17:54:47.778Z",
+      "round": 19,
+      "seed": 4254821783,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "These are the only known cases, and they were used in every supplied history entry; each run recorded 480 kills.",
+      "kills": 480,
+      "survived": 368,
+      "lost": 112
+    },
+    {
+      "at": "2026-12-23T18:05:30.911Z",
+      "round": 20,
+      "seed": 4254821805,
+      "caseIds": [
+        "jsonfile:writeFile",
+        "jsonfile:writeFileSync",
+        "simple-json-db:set",
+        "simple-json-db:setAsync",
+        "simple-json-db:delete",
+        "simple-json-db:sync",
+        "data-store:set",
+        "data-store:del",
+        "data-store:writeFile",
+        "node-persist:setItem",
+        "node-persist:updateItem",
+        "node-persist:removeItem"
+      ],
+      "why": "This exact set was used in every supplied history entry and consistently achieved 480 kills.",
+      "kills": 480,
+      "survived": 360,
+      "lost": 120
+    }
+  ],
+  "jobs": [
+    {
+      "id": "1003d4c2-ac4",
+      "issueKey": "jsonfile:writeFile",
+      "status": "rejected",
+      "library": "jsonfile",
+      "operation": "writeFile",
+      "file": "libraries/jsonfile/index.js",
+      "before": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 5,
+          "lost": 2
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 5,
+          "lost": 2
+        }
+      ],
+      "after": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 105,
+      "reason": "The change overrides the caller’s `options.flag` with `'wx'` for both async and sync writes. `writeFile` previously honored that public option, so calls using flags such as `'a'` or `'r+'` change behavior. It also reports some write failures against the generated temporary path rather than the requested file, changing error reporting. The kill-test improvement does not satisfy the stated compatibility requirements."
+    },
+    {
+      "id": "2a2cde5e-743",
+      "issueKey": "simple-json-db:set",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "set",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 70,
+      "reason": "The change can alter file permissions. `fs.statSync(target).mode` is passed to `fs.open` for the temporary file, where the process umask is applied; unlike writing the existing file in place, this can silently remove permission bits (for example, an existing 0644 file may become 0600 under umask 077). This violates the requirement to preserve file permissions."
+    },
+    {
+      "id": "4bf9b16e-d85",
+      "issueKey": "data-store:writeFile",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "writeFile",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "data-store:set",
+          "kills": 6,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 6,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 6,
+          "lost": 0
+        }
+      ],
+      "changed": 37,
+      "reason": "`resolveTarget` follows symlinks in an unbounded loop without detecting cycles. A symlink loop that previously failed with a filesystem error can now hang `writeFile()` synchronously. Add cycle detection or a bounded traversal before approving."
+    },
+    {
+      "id": "59fa88cc-51a",
+      "issueKey": "data-store:set",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "set",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "reason": "check: library tests failed: link (4.586903ms)\n✔ data-store leaves only its data file (4.293184ms)\n✔ node-persist set/get/remove/keys/values/length/clear (6.083943ms)\n✔ node-persist updateItem changes a value (3.006954ms)\n✔ node-persist parallel setItem leaves a valid value (3.029521ms)\n✔ node-persist second create instance reads persisted values (2.204263ms)\n✔ node-persist expires a TTL item (11.429294ms)\n✔ node-persist directory contains exactly one file per key (1.428938ms)\nℹ tests 31\nℹ suites 0\nℹ pass 30\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 190.186726\n\n✖ failing tests:\n\ntest at test/libraries.test.js:88:1\n✖ simple-json-db asyncWrite reaches disk (2.803515ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  undefined !== 2\n  \n      at file:///workspaces/night-crew/test/libraries.test.js:91:10\n      at inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:22)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n"
+    },
+    {
+      "id": "71f5d295-c7b",
+      "issueKey": "data-store:writeFile",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "writeFile",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "reason": "check: library tests failed: link (3.354679ms)\n✔ data-store leaves only its data file (1.876331ms)\n✔ node-persist set/get/remove/keys/values/length/clear (5.689387ms)\n✔ node-persist updateItem changes a value (5.410855ms)\n✔ node-persist parallel setItem leaves a valid value (4.035246ms)\n✔ node-persist second create instance reads persisted values (2.643156ms)\n✔ node-persist expires a TTL item (11.928357ms)\n✔ node-persist directory contains exactly one file per key (1.763765ms)\nℹ tests 31\nℹ suites 0\nℹ pass 30\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 235.556199\n\n✖ failing tests:\n\ntest at test/libraries.test.js:88:1\n✖ simple-json-db asyncWrite reaches disk (5.948141ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  undefined !== 2\n  \n      at file:///workspaces/night-crew/test/libraries.test.js:91:10\n      at inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:22)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: 2,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n"
+    },
+    {
+      "id": "4af9fdd2-2ff",
+      "issueKey": "jsonfile:writeFile",
+      "status": "rejected",
+      "library": "jsonfile",
+      "operation": "writeFile",
+      "file": "libraries/jsonfile/index.js",
+      "before": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 5,
+          "lost": 2
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 5,
+          "lost": 2
+        }
+      ],
+      "after": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 82,
+      "reason": "The diff improves kill safety but does not preserve the existing public behavior. With `flag: 'a'` or another non-`w` flag, it falls back to the original write path, so those writes remain non-atomic. For default writes, it also resolves symlinks to their targets and renames over the target, changing symlink behavior, and may replace the target’s permissions with `options.mode` (including its type bits) rather than preserving them. These changes violate the requested options, symlink, and permission compatibility."
+    },
+    {
+      "id": "91e9d560-903",
+      "issueKey": "data-store:set",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "set",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "data-store:set",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 47,
+      "reason": "The atomic rename prevents torn writes, but changes behavior for hard-linked store files: previously writing updated the shared inode, while this replaces only the named path and leaves other hard links unchanged. That violates the requirement to preserve the public API/behavior."
+    },
+    {
+      "id": "1e5505f2-758",
+      "issueKey": "simple-json-db:set",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "set",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 89,
+      "reason": "The new symlink handling resolves only one link. If the database path points to another symlink, the rename replaces that second symlink rather than updating its ultimate target, changing the existing symlink behavior. The kill-test results do not cover this compatibility issue."
+    },
+    {
+      "id": "2aa70453-7b9",
+      "issueKey": "simple-json-db:set",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "set",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 69,
+      "reason": "In asyncWrite mode, resolveTarget() and temporaryPath() run before any callback-based error handling. If path resolution fails (for example, lstat/readlink errors or a symlink loop), sync() now throws synchronously instead of reporting the error through the existing asynchronous callback path. That changes async error behavior, so the stated compatibility requirement is not met."
+    },
+    {
+      "id": "86a08b7d-394",
+      "issueKey": "data-store:set",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "set",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "data-store:set",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 40,
+      "reason": "The atomic temp-file path can change existing file permissions: `openSync` applies the process umask to `stat.mode & 0o777`, so a restrictive umask may make the replacement more restrictive than the original. The diff does not preserve the required file-permission behavior."
+    },
+    {
+      "id": "5e84d3ae-867",
+      "issueKey": "data-store:del",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "del",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "data-store:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 42,
+      "reason": "A dangling symlink whose target’s parent directory is missing can be replaced by a regular file. In writeTarget(), realpath and the subsequent target-directory realpath both fail with ENOENT; the fallback returns this.path, so rename replaces the symlink. The previous writeFileSync would have failed while leaving the symlink intact, violating the requirement to preserve symlink behavior."
+    },
+    {
+      "id": "a7029735-0aa",
+      "issueKey": "jsonfile:writeFile",
+      "status": "rejected",
+      "library": "jsonfile",
+      "operation": "writeFile",
+      "file": "libraries/jsonfile/index.js",
+      "before": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 5,
+          "lost": 2
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 5,
+          "lost": 2
+        }
+      ],
+      "reason": "check: library tests failed: )\n✔ data-store leaves only its data file (1.246913ms)\n✔ node-persist set/get/remove/keys/values/length/clear (5.84974ms)\n✔ node-persist updateItem changes a value (3.523295ms)\n✔ node-persist parallel setItem leaves a valid value (3.077909ms)\n✔ node-persist second create instance reads persisted values (2.206219ms)\n✔ node-persist expires a TTL item (11.602607ms)\n✔ node-persist directory contains exactly one file per key (1.381672ms)\nℹ tests 31\nℹ suites 0\nℹ pass 30\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 187.686162\n\n✖ failing tests:\n\ntest at test/libraries.test.js:48:1\n✖ jsonfile preserves an existing file mode for both writers (4.162318ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  422 !== 416\n  \n      at file:///workspaces/night-crew/test/libraries.test.js:51:30\n      at async inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:16)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 422,\n    expected: 416,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n"
+    },
+    {
+      "id": "48658d60-d0b",
+      "issueKey": "jsonfile:writeFileSync",
+      "status": "rejected",
+      "library": "jsonfile",
+      "operation": "writeFileSync",
+      "file": "libraries/jsonfile/index.js",
+      "before": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 5,
+          "lost": 2
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 5,
+          "lost": 2
+        }
+      ],
+      "after": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 6,
+          "lost": 0
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 6,
+          "lost": 0
+        }
+      ],
+      "changed": 54,
+      "reason": "The change does not preserve existing file permissions under a restrictive process umask. It passes the existing mode to creation of the temporary file, but that mode is still masked by umask; renaming the temp file can therefore replace (for example) a 0666 file with a 0600 file. The sync path also returns renameSync's result instead of writeFileSync's result, changing observable behavior for custom fs implementations."
+    },
+    {
+      "id": "9484cdc6-79f",
+      "issueKey": "jsonfile:writeFileSync",
+      "status": "rejected",
+      "library": "jsonfile",
+      "operation": "writeFileSync",
+      "file": "libraries/jsonfile/index.js",
+      "before": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 5,
+          "lost": 2
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 5,
+          "lost": 2
+        }
+      ],
+      "after": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 76,
+      "reason": "The change does not preserve write options. For `flag: 'wx'`, it writes a temp file and renames it over the target, so an existing target may be overwritten instead of raising `EEXIST`. Append-style flags are also not honored: copying the old file and then writing from the start can overwrite its contents. Symlink handling changes for dangling links, which can be replaced rather than followed. These are public behavior changes despite the improved kill-test results."
+    },
+    {
+      "id": "e047ed5c-435",
+      "issueKey": "simple-json-db:delete",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "delete",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 90,
+      "reason": "`sync()` now stringifies before the synchronous write `try` block. If `options.stringify` throws, callers receive the raw exception instead of the previously wrapped `Error while writing to path ...` error, changing error reporting."
+    },
+    {
+      "id": "8d5b2a52-86d",
+      "issueKey": "data-store:del",
+      "status": "rejected",
+      "library": "data-store",
+      "operation": "del",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "data-store:set",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 39,
+      "reason": "Atomic replacement prevents the reported data loss, but replacing an existing regular file creates a new inode owned by the writing process and drops any existing ACLs or extended attributes. That changes file-access behavior, so file permissions are not fully preserved."
+    },
+    {
+      "id": "992e043a-32c",
+      "issueKey": "jsonfile:writeFileSync",
+      "status": "rejected",
+      "library": "jsonfile",
+      "operation": "writeFileSync",
+      "file": "libraries/jsonfile/index.js",
+      "before": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 5,
+          "lost": 2
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 5,
+          "lost": 2
+        }
+      ],
+      "after": [
+        {
+          "caseId": "jsonfile:writeFile",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "jsonfile:writeFileSync",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 64,
+      "reason": "The change replaces the target inode via rename, so it does not preserve all existing-file metadata or filesystem behavior. In particular, it can discard ownership, ACLs, extended attributes, and hard-link relationships; copying mode bits alone does not preserve file permissions in all cases. It also changes writes through symlinks to replace the resolved destination rather than updating the symlink path, which can differ under races. The diff therefore does not establish the required compatibility."
+    },
+    {
+      "id": "7d7868d5-82b",
+      "issueKey": "data-store:writeFile",
+      "status": "merged",
+      "library": "data-store",
+      "operation": "writeFile",
+      "file": "libraries/data-store/index.js",
+      "before": [
+        {
+          "caseId": "data-store:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "data-store:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:del",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "data-store:writeFile",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 47,
+      "prUrl": "https://github.com/Iyanuoluwayemi/night-crew/pull/7"
+    },
+    {
+      "id": "227399ad-f24",
+      "issueKey": "simple-json-db:setAsync",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "setAsync",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 101,
+      "reason": "The atomic-temp-file approach addresses the reported data-loss issue, and the diff preserves the target’s permission bits and resolves symlinks before replacing the target. However, asyncWrite changes stringify-error timing: previously, a stringify exception escaped synchronously from sync(); now it is rethrown on nextTick. That changes observable error behavior, contrary to the instruction to preserve error reporting and sync/async behavior."
+    },
+    {
+      "id": "2e279d9d-47c",
+      "issueKey": "simple-json-db:setAsync",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "setAsync",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "reason": "check: library tests failed: le mode (6.214105ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  422 !== 416\n  \n      at file:///workspaces/night-crew/test/libraries.test.js:103:40\n      at async inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:16)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 422,\n    expected: 416,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test/libraries.test.js:105:1\n✖ simple-json-db saves through and retains symlink (3.498144ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  false !== true\n  \n      at file:///workspaces/night-crew/test/libraries.test.js:107:40\n      at async inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:16)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: false,\n    expected: true,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\n"
+    },
+    {
+      "id": "631f1129-bc5",
+      "issueKey": "simple-json-db:setAsync",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "setAsync",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 71,
+      "reason": "The atomic replacement does not preserve existing file permissions: passing the old mode to `open` still applies the process umask, so the renamed file can have fewer permissions than before. This violates the requirement to keep file permissions unchanged."
+    },
+    {
+      "id": "9791f56b-564",
+      "issueKey": "simple-json-db:delete",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "delete",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 80,
+      "reason": "The change adds atomic replacement, but does not preserve the required behavior in all cases. In async mode, `resolvedTarget(filePath)` runs before any callback handling, so path-resolution errors are thrown synchronously instead of reported through the callback. Also, replacing a file with a temporary file can change ownership and other metadata, and the sync and async paths handle temp-file cleanup errors differently. These compatibility gaps mean the public error and file-behavior guarantees are not established."
+    },
+    {
+      "id": "17f6a8ae-4b4",
+      "issueKey": "node-persist:setItem",
+      "status": "rejected",
+      "library": "node-persist",
+      "operation": "setItem",
+      "file": "libraries/node-persist/src/local-storage.js",
+      "before": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "after": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "changed": 52,
+      "reason": "The replacement temp file is created with the existing mode, but `open` applies the process umask. If the existing file has permissions masked by that umask (for example, mode 0666 with umask 022), the rename changes its permissions to 0644. Replacing the inode also changes ownership/ACLs and breaks hard-link sharing, unlike writing the existing file in place. The diff therefore does not preserve file behavior as required."
+    },
+    {
+      "id": "57fff416-f59",
+      "issueKey": "simple-json-db:sync",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "sync",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "reason": "check: library tests failed: 24.22.2/bin/node]\n11: 0x8e2765 node::Start(int, char**) [/usr/local/share/nvm/versions/node/v24.22.2/bin/node]\n12: 0x73d03a4631ca  [/lib/x86_64-linux-gnu/libc.so.6]\n13: 0x73d03a46328b __libc_start_main [/lib/x86_64-linux-gnu/libc.so.6]\n14: 0x7f66be _start [/usr/local/share/nvm/versions/node/v24.22.2/bin/node]\nℹ tests 13\nℹ suites 0\nℹ pass 12\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 402.601927\n\n✖ failing tests:\n\ntest at test/libraries.test.js:84:1\n✖ simple-json-db set/get/has/delete round trip (1.482969ms)\n  Error: Error while writing to path \"/tmp/libraries-test-iqjCrP/db.json\": Error: ENOENT: no such file or directory, lstat '/tmp/libraries-test-iqjCrP/db.json'\n      at JSONdb.sync (/workspaces/night-crew/.worktrees/57fff416-f59/libraries/simple-json-db/index.js:222:11)\n      at JSONdb.set (/workspaces/night-crew/.worktrees/57fff416-f59/libraries/simple-json-db/index.js:103:54)\n      at file:///workspaces/night-crew/test/libraries.test.js:85:69\n      at inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:22)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)\n\n"
+    },
+    {
+      "id": "23839055-74a",
+      "issueKey": "simple-json-db:sync",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "sync",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 100,
+      "reason": "The atomic replacement addresses torn writes, but does not preserve the full existing behavior. `resolveWriteTarget` follows only a symlink at the final path; if the path is reached through a symlinked parent directory, the temp file is created beside the unresolved target while rename uses that path, which can change permissions/behavior or fail. More importantly, async path-resolution and temp-path errors are now thrown on `nextTick` rather than reported through the prior write callback behavior, and async `existingMode(target)` runs outside error handling, so stat errors escape synchronously. The diff also changes replacement semantics for symlinks and does not preserve the old `EACCES`/path-wrapped error reporting in the async branch. Thus the required API, error-reporting, and symlink compatibility are not established."
+    },
+    {
+      "id": "b2b266ee-186",
+      "issueKey": "simple-json-db:delete",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "delete",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 8,
+          "lost": 0
+        }
+      ],
+      "changed": 127,
+      "reason": "The atomic replacement changes symlink behavior when the input symlink points to another symlink: resolveWriteTarget follows only one link, so rename can replace the intermediate symlink instead of updating the ultimate file as the previous writeFile did. It also changes hard-link behavior by replacing the inode rather than writing to it, and async stringify errors are now thrown on nextTick instead of synchronously. These violate the requirement to preserve symlink and sync/async behavior."
+    },
+    {
+      "id": "0955b825-866",
+      "issueKey": "simple-json-db:sync",
+      "status": "rejected",
+      "library": "simple-json-db",
+      "operation": "sync",
+      "file": "libraries/simple-json-db/index.js",
+      "before": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 5,
+          "lost": 3
+        }
+      ],
+      "after": [
+        {
+          "caseId": "simple-json-db:set",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:setAsync",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:delete",
+          "kills": 7,
+          "lost": 0
+        },
+        {
+          "caseId": "simple-json-db:sync",
+          "kills": 7,
+          "lost": 0
+        }
+      ],
+      "changed": 75,
+      "reason": "Existing file permissions are not reliably preserved: the temp file is opened with the existing mode, but the process umask can remove permission bits before the atomic rename replaces the original. This changes the file's permissions, contrary to the stated requirement."
+    },
+    {
+      "id": "b92a327f-2da",
+      "issueKey": "node-persist:setItem",
+      "status": "rejected",
+      "library": "node-persist",
+      "operation": "setItem",
+      "file": "libraries/node-persist/src/local-storage.js",
+      "before": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "reason": "diff violates path/size guardrails"
+    },
+    {
+      "id": "023e3410-231",
+      "issueKey": "node-persist:setItem",
+      "status": "rejected",
+      "library": "node-persist",
+      "operation": "setItem",
+      "file": "libraries/node-persist/src/local-storage.js",
+      "before": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "reason": "check: library tests failed: /usr/local/share/nvm/versions/node/v24.22.2/bin/node exited 1: /workspaces/night-crew/.worktrees/023e3410-231/libraries/node-persist/src/local-storage.js:458\n\t\t}));\n\t\t  ^\n\nSyntaxError: Unexpected token ')'\n    at wrapSafe (node:internal/modules/cjs/loader:1861:18)\n    at Module._compile (node:internal/modules/cjs/loader:1903:20)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\n    at require (node:internal/modules/helpers:157:16)\n    at Object.<anonymous> (/workspaces/night-crew/.worktrees/023e3410-231/libraries/node-persist/src/node-persist.js:6:22)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n\nNode.js v24.22.2\n✖ /workspaces/night-crew/test/libraries.test.js (56.509094ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 66.044499\n\n✖ failing tests:\n\ntest at test/libraries.test.js:1:1\n✖ /workspaces/night-crew/test/libraries.test.js (56.509094ms)\n  'test failed'\n\n"
+    },
+    {
+      "id": "bc5d8287-079",
+      "issueKey": "node-persist:updateItem",
+      "status": "rejected",
+      "library": "node-persist",
+      "operation": "updateItem",
+      "file": "libraries/node-persist/src/local-storage.js",
+      "before": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "after": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 9,
+          "lost": 0
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 9,
+          "lost": 0
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "changed": 62,
+      "reason": "The atomic-write approach addresses torn-file loss, but it can regress writes to files writable through group permissions: it unconditionally calls `chown` on the temporary file to match the existing file’s owner, which can fail with `EPERM` for an otherwise permitted writer. That changes error behavior and prevents the update. Preserve ownership when possible without making a failed `chown` fatal, or otherwise ensure this case remains writable."
+    },
+    {
+      "id": "9f743009-dd9",
+      "issueKey": "node-persist:updateItem",
+      "status": "rejected",
+      "library": "node-persist",
+      "operation": "updateItem",
+      "file": "libraries/node-persist/src/local-storage.js",
+      "before": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "after": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 8,
+          "lost": 0
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "changed": 53,
+      "reason": "The atomic replacement changes file ownership semantics. For an existing file, the temporary file is owned by the writing process; the code ignores `fs.chown` errors and proceeds to rename it over the original. A caller unable to restore the original owner can therefore silently change ownership, violating the requirement to preserve file permissions/metadata. The reported crash-loss improvement does not outweigh that behavior change."
+    },
+    {
+      "id": "0841782b-eaa",
+      "issueKey": "node-persist:updateItem",
+      "status": "rejected",
+      "library": "node-persist",
+      "operation": "updateItem",
+      "file": "libraries/node-persist/src/local-storage.js",
+      "before": [
+        {
+          "caseId": "node-persist:setItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:updateItem",
+          "kills": 5,
+          "lost": 3
+        },
+        {
+          "caseId": "node-persist:removeItem",
+          "kills": 2,
+          "lost": 0
+        }
+      ],
+      "reason": "check: library tests failed: local/share/nvm/versions/node/v24.22.2/bin/node exited 1: /workspaces/night-crew/.worktrees/0841782b-eaa/libraries/node-persist/src/local-storage.js:451\n\t\t\t};\n\t\t\t^\n\nSyntaxError: missing ) after argument list\n    at wrapSafe (node:internal/modules/cjs/loader:1861:18)\n    at Module._compile (node:internal/modules/cjs/loader:1903:20)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1674:12)\n    at require (node:internal/modules/helpers:157:16)\n    at Object.<anonymous> (/workspaces/night-crew/.worktrees/0841782b-eaa/libraries/node-persist/src/node-persist.js:6:22)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n\nNode.js v24.22.2\n✖ /workspaces/night-crew/test/libraries.test.js (48.02683ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 57.298958\n\n✖ failing tests:\n\ntest at test/libraries.test.js:1:1\n✖ /workspaces/night-crew/test/libraries.test.js (48.02683ms)\n  'test failed'\n\n"
+    }
+  ]
+}
