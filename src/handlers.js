@@ -23,6 +23,7 @@ export function createHandlers({ job, state, config, root, sonar, lab, agents, l
         before: state.current.filter((item) => item.library === job.issue.library).map(({ caseId, kills, lost }) => ({ caseId, kills, lost }))
       });
       state.job.issue = job.issue;
+      state.nowDoing = `fixing ${job.issue.library}, which ${job.issue.rule}`;
       await persist();
       await log("scout", `chose ${job.issue.key}: ${selected.why}`);
       if (config.dryRun) return { issue: job.issue, rejection: "dry run" };
