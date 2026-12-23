@@ -45,7 +45,29 @@ function printResult(result) {
   console.log(`${status} ${result.library} ${result.operation}    ${result.lost} of ${result.kills} kills lost the data${suffix}`);
 }
 
+function printHelp() {
+  console.log(`Usage: blackout [options] [library-or-case]
+
+Blackout tests whether libraries preserve saved data when interrupted by a process kill.
+
+Options:
+  --help              Show this help and exit
+  --random            Choose random kill points instead of testing every point
+  --seed <number>     Set the random seed (default: 1)
+  --kills <number>    Number of random kills (default: 20)
+  --libraries <path>  Use libraries from this directory
+  --original          Use libraries from the original Git archive
+  [library-or-case]   Restrict testing to a library or CASES id
+
+Save operations:
+${[...new Set(CASES.map(item => item.library))].map(library => `  ${library}: ${CASES.filter(item => item.library === library).map(item => item.operation).join(", ")}`).join("\n")}`);
+}
+
 async function main() {
+  if (process.argv.slice(2).includes("--help")) {
+    printHelp();
+    return;
+  }
   const options = parseArgs(process.argv.slice(2));
   const cases = options.library ? CASES.filter(item => item.library === options.library || item.id === options.library) : CASES;
   if (!cases.length) throw new Error(`unknown library or case: ${options.library}`);
