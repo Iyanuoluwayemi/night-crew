@@ -44,7 +44,7 @@ This attacks the libraries as we found them. Then attack our repaired copies:
 npm run blackout
 ```
 
-Add a library name to attack only that one, or `--random --seed 7 --kills 40` for random moments. `npm test` runs all tests.
+Add a library name to attack only that one, or `--random --seed 7 --kills 40` for random moments. `--json` prints the result for other programs, and `--help` lists everything. `npm test` runs all tests.
 
 ## Run a night shift
 
