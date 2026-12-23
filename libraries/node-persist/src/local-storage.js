@@ -409,7 +409,7 @@ LocalStorage.prototype = {
 	},
 	
 	startWriteQueueInterval: function () {
-		this.processWriteQueue()
+		void this.processWriteQueue()
 		if (!this._writeQueueInterval) {
 			this._writeQueueInterval = setInterval(() => this.processWriteQueue(), this.options.writeQueueIntervalMs || 1000)
 			this._writeQueueInterval.unref && this._writeQueueInterval.unref();
