@@ -234,7 +234,7 @@ export function exportPage(data, assets = {}) {
   const safe = JSON.stringify(data).replace(/</g, () => "\\u003c");
   return html
     .replace('<link rel="stylesheet" href="/panel.css">', () => `<style>${css}</style>`)
-    .replace('<script type="module" src="/panel.js"></script>', () => `<script type="application/json" id="snapshot">${safe}</script><script>${js}</script>`);
+    .replace('<script type="module" src="/panel.js"></script>', () => `<script type="application/json" id="snapshot">${safe}</script><script type="module">${js}</script>`);
 }
 
 export { libraries };
