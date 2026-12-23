@@ -1,0 +1,26 @@
+{
+  "name": "night-crew",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI agents that pay down SonarQube tech debt overnight. Written by Tirion, run on Omega.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:patient": "mocha --ui=qunit patient/tests"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0",
+    "sprintf-js": "^1.1.3",
+    "util-deprecate": "^1.0.2"
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "underscore": "^1.13.9"
+  }
+}
