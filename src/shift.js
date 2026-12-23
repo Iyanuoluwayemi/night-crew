@@ -105,7 +105,7 @@ class Shift {
 
   async runOne(job) {
     const { state, config, root, sonar, lab, agents, log, persist, provider, statePath } = this;
-    await this.doing(`fixing ${job.issue.library}, which ${job.issue.rule}`);
+    await this.doing("choosing and fixing a library that loses data");
     const handlers = createHandlers({ job, state, config, root, sonar, lab, agents, log, persist });
     const result = await runJob({ job, state, statePath, handlers, provider, log, candidates: job.candidates });
     const record = state.jobs.find(({ id }) => id === job.id);
