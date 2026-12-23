@@ -152,4 +152,5 @@ test("export is self-contained and safely embeds snapshot data", () => {
   assert.ok(exported.includes("\\u003c/script> $&"));
   assert.ok(exported.includes("data:font/woff2;base64,"));
   assert.ok(!/href="\/(?:panel\.css|fonts\/)|src="\/panel\.js|url\(["']?\/fonts\//.test(exported));
+  assert.equal((exported.match(/<script type="module">/g) || []).length, 1, "the page script uses top-level await");
 });
