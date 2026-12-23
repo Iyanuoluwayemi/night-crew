@@ -3,6 +3,12 @@ import { parseScoutReply, parseReviewReply } from "./agents.js";
 import { prepare, inspectDiff, runLibraryTests, cleanupWorktree, stopOrphanProcesses, run } from "./steps.js";
 import { publishJob, gateForCommit, settleJob } from "./publish.js";
 
+// Every operation of a library shares one fix, so every refusal is worth knowing.
+function pastReasons(jobs, library) {
+  return jobs.filter((entry) => entry.library === library && entry.status === "rejected" && entry.reason)
+    .slice(-3).map(({ reason }) => reason.slice(0, 1200)).join(" | ALSO: ");
+}
+
 export function createHandlers({ job, state, config, root, sonar, lab, agents, log, persist }) {
   return {
     prepare: async (payload) => {
@@ -28,8 +34,8 @@ export function createHandlers({ job, state, config, root, sonar, lab, agents, l
       await stopOrphanProcesses(prepared.path);
       await run("git", ["reset", "--hard", "origin/main"], { cwd: prepared.path });
       await run("git", ["clean", "-fd"], { cwd: prepared.path });
-      const previous = [...state.jobs].reverse().find((entry) => entry.issueKey === prepared.issue.key && entry.status !== "running" && entry.reason);
-      const fixed = await agents.fixer({ ...prepared.issue, previousReason: previous?.reason?.slice(0, 1200) }, prepared.path);
+      const previousReason = pastReasons(state.jobs, prepared.issue.library);
+      const fixed = await agents.fixer({ ...prepared.issue, previousReason }, prepared.path);
       state.tokens += fixed.usage?.totalTokens || 0;
       await persist();
       await log("fixer", `job ${job.id}: Tirion finished its fix for ${prepared.issue.library} (session ${fixed.session_id})`);

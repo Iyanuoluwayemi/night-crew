@@ -1,4 +1,5 @@
 import { runAgent, agent } from "@future-agi/omega-core";
+import { parseJsonReply } from "./agents.js";
 import { totals } from "./counts.js";
 
 function fallbackIds(round, cases) {
@@ -15,7 +16,7 @@ export async function runSoakRound({ lab, librariesDir, shiftId, round, history,
   let choice;
   try {
     const result = await runAgent(attacker.spec, JSON.stringify({ history: history.slice(-10), known: CASES.map((item) => item.id) }), { providers: [provider] });
-    const parsed = JSON.parse(result.content.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+    const parsed = parseJsonReply(result.content);
     const caseIds = parsed.caseIds.filter((id) => CASES.some((item) => item.id === id)).slice(0, CASES.length);
     if (!caseIds.length) throw new Error("attacker returned no known cases");
     choice = { caseIds, why: String(parsed.why || "selected from recorded history") };

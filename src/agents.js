@@ -2,9 +2,9 @@ import { runTirion } from "./tirion.js";
 import { agent, runAgent } from "@future-agi/omega-core";
 import { createTirionProvider } from "./provider.js";
 
-function parseJsonReply(text) {
-  const normalized = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  return JSON.parse(normalized);
+// Agents sometimes wrap their JSON in a code fence or a sentence.
+export function parseJsonReply(text) {
+  return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
 }
 
 export function parseScoutReply(text, candidates, log = async () => {}) {
@@ -36,7 +36,7 @@ export function createAgents(options = {}) {
   });
   return {
     fixer: async (issue, worktree) => {
-      const prompt = `Fix ${issue.library} in ${issue.file}, operation ${issue.operation}. Evidence: ${JSON.stringify(issue.evidence)}. ${issue.message}. For EVERY save path in this library's files, leave complete old or complete new data if killed at any moment: write to a uniquely named temp file in the same directory, flush, then rename over target. Preserve permissions, symlink targets, errors, options, public API, sync/async behaviour; remove temp on failure; leftover temp files must not confuse startup (node-persist parses every directory file); the temp name must not end in a way the library would load as data. Keep jsonfile's custom fs option working when fs lacks rename (fall back to the old way). SonarQube must find no new bugs; no floating promises. No dependencies; small readable functions; edit only libraries/${issue.library}/; do not run commands.${issue.previousReason ? ` Previous rejection: ${issue.previousReason}` : ""}`;
+      const prompt = `Fix ${issue.library} in ${issue.file}, operation ${issue.operation}. Evidence: ${JSON.stringify(issue.evidence)}. ${issue.message}. For EVERY save path in this library's files, leave complete old or complete new data if killed at any moment: write to a uniquely named temp file in the same directory, flush, then rename over target. Preserve permissions, symlink targets (also a link whose target does not exist yet), errors, options, public API, sync/async behaviour; remove temp on failure; leftover temp files must not confuse startup (node-persist parses every directory file); the temp name must not end in a way the library would load as data. Keep jsonfile's custom fs option working when fs lacks rename (fall back to the old way). SonarQube must find no new bugs; no floating promises. No dependencies; small readable functions; edit only libraries/${issue.library}/; do not run commands.${issue.previousReason ? ` Earlier attempts were refused, avoid all of these problems: ${issue.previousReason}` : ""}`;
       return runTirion(prompt, { ...options, mode: "build", cwd: worktree });
     },
     reporter: async (facts) => {
