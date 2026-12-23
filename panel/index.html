@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The breaker panel</title>
+  <link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+  <main class="box">
+    <span class="screw one" aria-hidden="true"></span>
+    <span class="screw two" aria-hidden="true"></span>
+    <span class="screw three" aria-hidden="true"></span>
+    <span class="screw four" aria-hidden="true"></span>
+    <header class="masthead">
+      <div class="intro">
+        <h1 id="headline">Waiting for the crew</h1>
+        <p id="summary">The shift has not reported in yet.</p>
+        <p id="contact" class="contact" role="status" aria-live="polite"></p>
+      </div>
+      <section class="switch" id="switch" aria-label="Shift status">
+        <div class="main-slot" aria-hidden="true"><span class="main-handle"><i></i><i></i><i></i></span></div>
+        <div class="switch-copy">
+          <h2 id="shift">On shift</h2>
+          <p id="ends"></p>
+          <div class="progress" aria-label="Shift progress"><span id="progress"></span></div>
+        </div>
+      </section>
+    </header>
+    <section class="grid" id="grid" aria-label="Library breakers"></section>
+    <section class="lower">
+      <div><h2>Right now</h2><p id="doing"></p></div>
+      <div><h2>Electrician’s logbook</h2><ol id="events"></ol></div>
+    </section>
+    <footer id="totals" aria-label="Shift totals"></footer>
+    <p class="footnote">We kill programs, not the power to a disk. These are our own copies of the libraries.</p>
+  </main>
+  <script type="module" src="/panel.js"></script>
+</body>
+</html>
