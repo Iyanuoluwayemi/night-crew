@@ -1,0 +1,990 @@
+2026-12-23T12:06:49.392Z shift: shift started 2026-12-23T12-06-49-391Z
+2026-12-23T12:06:54.641Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:06:54.697Z workflow: job 1003d4c2-ac4 step 1/8 scout: started
+2026-12-23T12:07:02.055Z workflow: job 1003d4c2-ac4 step 1/8 scout: finished
+2026-12-23T12:07:02.061Z workflow: job 1003d4c2-ac4 step 2/8 prepare: started
+2026-12-23T12:07:02.072Z scout: chose jsonfile:writeFile: It is the narrowest fix target: one write operation in one file, with fewer reported failures than the other candidates.
+2026-12-23T12:07:02.431Z workflow: job 1003d4c2-ac4 step 2/8 prepare: finished
+2026-12-23T12:07:02.442Z workflow: job 1003d4c2-ac4 step 3/8 fix: started
+2026-12-23T12:08:07.910Z fixer: job 1003d4c2-ac4: Tirion finished its fix for jsonfile (session sess_2fde15de1b0ddab4)
+2026-12-23T12:08:07.912Z workflow: job 1003d4c2-ac4 step 3/8 fix: finished
+2026-12-23T12:08:07.920Z workflow: job 1003d4c2-ac4 step 4/8 check: started
+2026-12-23T12:08:09.212Z check: job 1003d4c2-ac4: 105 changed lines; tests passed; library attacks passed
+2026-12-23T12:08:09.213Z workflow: job 1003d4c2-ac4 step 4/8 check: finished
+2026-12-23T12:08:09.219Z workflow: job 1003d4c2-ac4 step 5/8 review: started
+2026-12-23T12:08:25.026Z workflow: job 1003d4c2-ac4 step 5/8 review: finished
+2026-12-23T12:08:25.034Z workflow: job 1003d4c2-ac4 step 6/8 publish: started
+2026-12-23T12:08:25.036Z reviewer: job 1003d4c2-ac4: rejected: The change overrides the caller’s `options.flag` with `'wx'` for both async and sync writes. `writeFile` previously honored that public option, so calls using flags such as `'a'` or `'r+'` change behavior. It also reports some write failures against the generated temporary path rather than the requested file, changing error reporting. The kill-test improvement does not satisfy the stated compatibility requirements.
+2026-12-23T12:08:25.036Z workflow: job 1003d4c2-ac4 step 6/8 publish: finished
+2026-12-23T12:08:25.043Z workflow: job 1003d4c2-ac4 step 7/8 gate: started
+2026-12-23T12:08:25.045Z workflow: job 1003d4c2-ac4 step 7/8 gate: finished
+2026-12-23T12:08:25.052Z workflow: job 1003d4c2-ac4 step 8/8 settle: started
+2026-12-23T12:08:25.613Z settle: job 1003d4c2-ac4: rejected — The change overrides the caller’s `options.flag` with `'wx'` for both async and sync writes. `writeFile` previously honored that public option, so calls using flags such as `'a'` or `'r+'` change behavior. It also reports some write failures against the generated temporary path rather than the requested file, changing error reporting. The kill-test improvement does not satisfy the stated compatibility requirements.
+2026-12-23T12:08:25.614Z workflow: job 1003d4c2-ac4 step 8/8 settle: finished
+2026-12-23T12:08:30.626Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:11:54.783Z workflow: job 2a2cde5e-743 step 1/8 scout: started
+2026-12-23T12:12:03.573Z workflow: job 2a2cde5e-743 step 1/8 scout: finished
+2026-12-23T12:12:03.578Z workflow: job 2a2cde5e-743 step 2/8 prepare: started
+2026-12-23T12:12:03.586Z scout: chose simple-json-db:set: Three of five kill tests lost data, including data that was not being changed; this is a clear, high-impact issue.
+2026-12-23T12:12:03.963Z workflow: job 2a2cde5e-743 step 2/8 prepare: finished
+2026-12-23T12:12:03.972Z workflow: job 2a2cde5e-743 step 3/8 fix: started
+2026-12-23T12:12:51.886Z fixer: job 2a2cde5e-743: Tirion finished its fix for simple-json-db (session sess_cc71c18dffbd14f6)
+2026-12-23T12:12:51.887Z workflow: job 2a2cde5e-743 step 3/8 fix: finished
+2026-12-23T12:12:51.892Z workflow: job 2a2cde5e-743 step 4/8 check: started
+2026-12-23T12:12:54.844Z check: job 2a2cde5e-743: 70 changed lines; tests passed; library attacks passed
+2026-12-23T12:12:54.845Z workflow: job 2a2cde5e-743 step 4/8 check: finished
+2026-12-23T12:12:54.851Z workflow: job 2a2cde5e-743 step 5/8 review: started
+2026-12-23T12:13:13.144Z workflow: job 2a2cde5e-743 step 5/8 review: finished
+2026-12-23T12:13:13.151Z workflow: job 2a2cde5e-743 step 6/8 publish: started
+2026-12-23T12:13:13.152Z reviewer: job 2a2cde5e-743: rejected: The change can alter file permissions. `fs.statSync(target).mode` is passed to `fs.open` for the temporary file, where the process umask is applied; unlike writing the existing file in place, this can silently remove permission bits (for example, an existing 0644 file may become 0600 under umask 077). This violates the requirement to preserve file permissions.
+2026-12-23T12:13:13.153Z workflow: job 2a2cde5e-743 step 6/8 publish: finished
+2026-12-23T12:13:13.159Z workflow: job 2a2cde5e-743 step 7/8 gate: started
+2026-12-23T12:13:13.160Z workflow: job 2a2cde5e-743 step 7/8 gate: finished
+2026-12-23T12:13:13.166Z workflow: job 2a2cde5e-743 step 8/8 settle: started
+2026-12-23T12:13:13.653Z settle: job 2a2cde5e-743: rejected — The change can alter file permissions. `fs.statSync(target).mode` is passed to `fs.open` for the temporary file, where the process umask is applied; unlike writing the existing file in place, this can silently remove permission bits (for example, an existing 0644 file may become 0600 under umask 077). This violates the requirement to preserve file permissions.
+2026-12-23T12:13:13.654Z workflow: job 2a2cde5e-743 step 8/8 settle: finished
+2026-12-23T12:13:19.312Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:16:49.475Z shift: still working: killing every library at every point of a save
+2026-12-23T12:16:54.790Z workflow: job 4bf9b16e-d85 step 1/8 scout: started
+2026-12-23T12:17:09.043Z workflow: job 4bf9b16e-d85 step 1/8 scout: finished
+2026-12-23T12:17:09.049Z workflow: job 4bf9b16e-d85 step 2/8 prepare: started
+2026-12-23T12:17:09.058Z scout: chose data-store:writeFile: It has repeated evidence of losing data that was not being changed, and fixing the shared writeFile operation may address the related set and delete failures too.
+2026-12-23T12:17:09.426Z workflow: job 4bf9b16e-d85 step 2/8 prepare: finished
+2026-12-23T12:17:09.435Z workflow: job 4bf9b16e-d85 step 3/8 fix: started
+2026-12-23T12:17:49.169Z fixer: job 4bf9b16e-d85: Tirion finished its fix for data-store (session sess_6a443f09dd8e3516)
+2026-12-23T12:17:49.170Z workflow: job 4bf9b16e-d85 step 3/8 fix: finished
+2026-12-23T12:17:49.176Z workflow: job 4bf9b16e-d85 step 4/8 check: started
+2026-12-23T12:17:51.668Z check: job 4bf9b16e-d85: 37 changed lines; tests passed; library attacks passed
+2026-12-23T12:17:51.671Z workflow: job 4bf9b16e-d85 step 4/8 check: finished
+2026-12-23T12:17:51.682Z workflow: job 4bf9b16e-d85 step 5/8 review: started
+2026-12-23T12:18:07.032Z workflow: job 4bf9b16e-d85 step 5/8 review: finished
+2026-12-23T12:18:07.039Z workflow: job 4bf9b16e-d85 step 6/8 publish: started
+2026-12-23T12:18:07.040Z reviewer: job 4bf9b16e-d85: rejected: `resolveTarget` follows symlinks in an unbounded loop without detecting cycles. A symlink loop that previously failed with a filesystem error can now hang `writeFile()` synchronously. Add cycle detection or a bounded traversal before approving.
+2026-12-23T12:18:07.041Z workflow: job 4bf9b16e-d85 step 6/8 publish: finished
+2026-12-23T12:18:07.047Z workflow: job 4bf9b16e-d85 step 7/8 gate: started
+2026-12-23T12:18:07.048Z workflow: job 4bf9b16e-d85 step 7/8 gate: finished
+2026-12-23T12:18:07.054Z workflow: job 4bf9b16e-d85 step 8/8 settle: started
+2026-12-23T12:18:07.547Z settle: job 4bf9b16e-d85: rejected — `resolveTarget` follows symlinks in an unbounded loop without detecting cycles. A symlink loop that previously failed with a filesystem error can now hang `writeFile()` synchronously. Add cycle detection or a bounded traversal before approving.
+2026-12-23T12:18:07.548Z workflow: job 4bf9b16e-d85 step 8/8 settle: finished
+2026-12-23T12:18:13.466Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:21:54.880Z workflow: job 59fa88cc-51a step 1/8 scout: started
+2026-12-23T12:22:00.753Z workflow: job 59fa88cc-51a step 1/8 scout: finished
+2026-12-23T12:22:00.759Z workflow: job 59fa88cc-51a step 2/8 prepare: started
+2026-12-23T12:22:00.766Z scout: chose data-store:set: It has reproducible data loss across three kills, including loss of data that was not being changed; the reported issue is concrete and actionable.
+2026-12-23T12:22:01.110Z workflow: job 59fa88cc-51a step 2/8 prepare: finished
+2026-12-23T12:22:01.123Z workflow: job 59fa88cc-51a step 3/8 fix: started
+2026-12-23T12:22:51.741Z fixer: job 59fa88cc-51a: Tirion finished its fix for data-store (session sess_1b6e1c60c023457f)
+2026-12-23T12:22:51.742Z workflow: job 59fa88cc-51a step 3/8 fix: finished
+2026-12-23T12:22:51.746Z workflow: job 59fa88cc-51a step 4/8 check: started
+2026-12-23T12:22:51.999Z workflow: job 59fa88cc-51a step 4/8 check: finished
+2026-12-23T12:22:52.008Z workflow: job 59fa88cc-51a step 5/8 review: started
+2026-12-23T12:23:04.485Z workflow: job 59fa88cc-51a step 5/8 review: finished
+2026-12-23T12:23:04.494Z workflow: job 59fa88cc-51a step 6/8 publish: started
+2026-12-23T12:23:04.495Z workflow: job 59fa88cc-51a step 6/8 publish: finished
+2026-12-23T12:23:04.500Z workflow: job 59fa88cc-51a step 7/8 gate: started
+2026-12-23T12:23:04.503Z workflow: job 59fa88cc-51a step 7/8 gate: finished
+2026-12-23T12:23:04.511Z workflow: job 59fa88cc-51a step 8/8 settle: started
+2026-12-23T12:23:05.055Z settle: job 59fa88cc-51a: rejected — check: library tests failed: link (4.586903ms)
+✔ data-store leaves only its data file (4.293184ms)
+✔ node-persist set/get/remove/keys/values/length/clear (6.083943ms)
+✔ node-persist updateItem changes a value (3.006954ms)
+✔ node-persist parallel setItem leaves a valid value (3.029521ms)
+✔ node-persist second create instance reads persisted values (2.204263ms)
+✔ node-persist expires a TTL item (11.429294ms)
+✔ node-persist directory contains exactly one file per key (1.428938ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.186726
+
+✖ failing tests:
+
+test at test/libraries.test.js:88:1
+✖ simple-json-db asyncWrite reaches disk (2.803515ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 2
+  
+      at file:///workspaces/night-crew/test/libraries.test.js:91:10
+      at inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+2026-12-23T12:23:05.055Z workflow: job 59fa88cc-51a step 8/8 settle: finished
+2026-12-23T12:23:10.742Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:26:49.573Z shift: still working: killing every library at every point of a save
+2026-12-23T12:26:54.889Z workflow: job 71f5d295-c7b step 1/8 scout: started
+2026-12-23T12:27:05.842Z workflow: job 71f5d295-c7b step 1/8 scout: finished
+2026-12-23T12:27:05.847Z workflow: job 71f5d295-c7b step 2/8 prepare: started
+2026-12-23T12:27:05.856Z scout: chose data-store:writeFile: The evidence shows repeatable data loss in the shared write path, including unchanged data disappearing. Fixing this focused operation may address the failure behind multiple data-store APIs.
+2026-12-23T12:27:06.195Z workflow: job 71f5d295-c7b step 2/8 prepare: finished
+2026-12-23T12:27:06.201Z workflow: job 71f5d295-c7b step 3/8 fix: started
+2026-12-23T12:28:01.343Z fixer: job 71f5d295-c7b: Tirion finished its fix for data-store (session sess_745b0c9a60b57543)
+2026-12-23T12:28:01.344Z workflow: job 71f5d295-c7b step 3/8 fix: finished
+2026-12-23T12:28:01.349Z workflow: job 71f5d295-c7b step 4/8 check: started
+2026-12-23T12:28:01.646Z workflow: job 71f5d295-c7b step 4/8 check: finished
+2026-12-23T12:28:01.653Z workflow: job 71f5d295-c7b step 5/8 review: started
+2026-12-23T12:28:15.782Z workflow: job 71f5d295-c7b step 5/8 review: finished
+2026-12-23T12:28:15.789Z workflow: job 71f5d295-c7b step 6/8 publish: started
+2026-12-23T12:28:15.790Z workflow: job 71f5d295-c7b step 6/8 publish: finished
+2026-12-23T12:28:15.795Z workflow: job 71f5d295-c7b step 7/8 gate: started
+2026-12-23T12:28:15.797Z workflow: job 71f5d295-c7b step 7/8 gate: finished
+2026-12-23T12:28:15.803Z workflow: job 71f5d295-c7b step 8/8 settle: started
+2026-12-23T12:28:16.271Z settle: job 71f5d295-c7b: rejected — check: library tests failed: link (3.354679ms)
+✔ data-store leaves only its data file (1.876331ms)
+✔ node-persist set/get/remove/keys/values/length/clear (5.689387ms)
+✔ node-persist updateItem changes a value (5.410855ms)
+✔ node-persist parallel setItem leaves a valid value (4.035246ms)
+✔ node-persist second create instance reads persisted values (2.643156ms)
+✔ node-persist expires a TTL item (11.928357ms)
+✔ node-persist directory contains exactly one file per key (1.763765ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.556199
+
+✖ failing tests:
+
+test at test/libraries.test.js:88:1
+✖ simple-json-db asyncWrite reaches disk (5.948141ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 2
+  
+      at file:///workspaces/night-crew/test/libraries.test.js:91:10
+      at inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+2026-12-23T12:28:16.272Z workflow: job 71f5d295-c7b step 8/8 settle: finished
+2026-12-23T12:28:21.745Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:31:54.929Z workflow: job 4af9fdd2-2ff step 1/8 scout: started
+2026-12-23T12:32:03.194Z workflow: job 4af9fdd2-2ff step 1/8 scout: finished
+2026-12-23T12:32:03.200Z workflow: job 4af9fdd2-2ff step 2/8 prepare: started
+2026-12-23T12:32:03.209Z scout: chose jsonfile:writeFile: It’s the narrowest useful fix: the evidence shows the async write can leave the file unreadable when killed, and addressing the shared write path may also resolve the sync variant without broad changes across several libraries.
+2026-12-23T12:32:03.761Z workflow: job 4af9fdd2-2ff step 2/8 prepare: finished
+2026-12-23T12:32:03.771Z workflow: job 4af9fdd2-2ff step 3/8 fix: started
+2026-12-23T12:33:02.888Z fixer: job 4af9fdd2-2ff: Tirion finished its fix for jsonfile (session sess_72973cf8cbfe94ba)
+2026-12-23T12:33:02.889Z workflow: job 4af9fdd2-2ff step 3/8 fix: finished
+2026-12-23T12:33:02.894Z workflow: job 4af9fdd2-2ff step 4/8 check: started
+2026-12-23T12:33:04.563Z check: job 4af9fdd2-2ff: 82 changed lines; tests passed; library attacks passed
+2026-12-23T12:33:04.563Z workflow: job 4af9fdd2-2ff step 4/8 check: finished
+2026-12-23T12:33:04.569Z workflow: job 4af9fdd2-2ff step 5/8 review: started
+2026-12-23T12:33:13.725Z workflow: job 4af9fdd2-2ff step 5/8 review: finished
+2026-12-23T12:33:13.735Z workflow: job 4af9fdd2-2ff step 6/8 publish: started
+2026-12-23T12:33:13.737Z reviewer: job 4af9fdd2-2ff: rejected: The diff improves kill safety but does not preserve the existing public behavior. With `flag: 'a'` or another non-`w` flag, it falls back to the original write path, so those writes remain non-atomic. For default writes, it also resolves symlinks to their targets and renames over the target, changing symlink behavior, and may replace the target’s permissions with `options.mode` (including its type bits) rather than preserving them. These changes violate the requested options, symlink, and permission compatibility.
+2026-12-23T12:33:13.738Z workflow: job 4af9fdd2-2ff step 6/8 publish: finished
+2026-12-23T12:33:13.751Z workflow: job 4af9fdd2-2ff step 7/8 gate: started
+2026-12-23T12:33:13.753Z workflow: job 4af9fdd2-2ff step 7/8 gate: finished
+2026-12-23T12:33:13.759Z workflow: job 4af9fdd2-2ff step 8/8 settle: started
+2026-12-23T12:33:14.415Z settle: job 4af9fdd2-2ff: rejected — The diff improves kill safety but does not preserve the existing public behavior. With `flag: 'a'` or another non-`w` flag, it falls back to the original write path, so those writes remain non-atomic. For default writes, it also resolves symlinks to their targets and renames over the target, changing symlink behavior, and may replace the target’s permissions with `options.mode` (including its type bits) rather than preserving them. These changes violate the requested options, symlink, and permission compatibility.
+2026-12-23T12:33:14.416Z workflow: job 4af9fdd2-2ff step 8/8 settle: finished
+2026-12-23T12:33:20.016Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:36:49.672Z shift: still working: killing every library at every point of a save
+2026-12-23T12:36:54.931Z workflow: job 91e9d560-903 step 1/8 scout: started
+2026-12-23T12:37:07.656Z workflow: job 91e9d560-903 step 1/8 scout: finished
+2026-12-23T12:37:07.662Z workflow: job 91e9d560-903 step 2/8 prepare: started
+2026-12-23T12:37:07.670Z scout: chose data-store:set: Three of five kills lost data that was not being changed, making this a clear and serious data-loss issue.
+2026-12-23T12:37:08.026Z workflow: job 91e9d560-903 step 2/8 prepare: finished
+2026-12-23T12:37:08.037Z workflow: job 91e9d560-903 step 3/8 fix: started
+2026-12-23T12:37:52.362Z fixer: job 91e9d560-903: Tirion finished its fix for data-store (session sess_ce54688c676b0ac8)
+2026-12-23T12:37:52.362Z workflow: job 91e9d560-903 step 3/8 fix: finished
+2026-12-23T12:37:52.367Z workflow: job 91e9d560-903 step 4/8 check: started
+2026-12-23T12:37:54.692Z check: job 91e9d560-903: 47 changed lines; tests passed; library attacks passed
+2026-12-23T12:37:54.692Z workflow: job 91e9d560-903 step 4/8 check: finished
+2026-12-23T12:37:54.699Z workflow: job 91e9d560-903 step 5/8 review: started
+2026-12-23T12:38:10.678Z workflow: job 91e9d560-903 step 5/8 review: finished
+2026-12-23T12:38:10.685Z workflow: job 91e9d560-903 step 6/8 publish: started
+2026-12-23T12:38:10.687Z reviewer: job 91e9d560-903: rejected: The atomic rename prevents torn writes, but changes behavior for hard-linked store files: previously writing updated the shared inode, while this replaces only the named path and leaves other hard links unchanged. That violates the requirement to preserve the public API/behavior.
+2026-12-23T12:38:10.688Z workflow: job 91e9d560-903 step 6/8 publish: finished
+2026-12-23T12:38:10.693Z workflow: job 91e9d560-903 step 7/8 gate: started
+2026-12-23T12:38:10.695Z workflow: job 91e9d560-903 step 7/8 gate: finished
+2026-12-23T12:38:10.701Z workflow: job 91e9d560-903 step 8/8 settle: started
+2026-12-23T12:38:11.185Z settle: job 91e9d560-903: rejected — The atomic rename prevents torn writes, but changes behavior for hard-linked store files: previously writing updated the shared inode, while this replaces only the named path and leaves other hard links unchanged. That violates the requirement to preserve the public API/behavior.
+2026-12-23T12:38:11.186Z workflow: job 91e9d560-903 step 8/8 settle: finished
+2026-12-23T12:38:16.638Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:41:55.022Z workflow: job 1e5505f2-758 step 1/8 scout: started
+2026-12-23T12:42:01.795Z workflow: job 1e5505f2-758 step 1/8 scout: finished
+2026-12-23T12:42:01.802Z workflow: job 1e5505f2-758 step 2/8 prepare: started
+2026-12-23T12:42:01.815Z scout: chose simple-json-db:set: It has the strongest evidence of data loss: 3 of 5 kills lost data, including data that was not being changed.
+2026-12-23T12:42:02.262Z workflow: job 1e5505f2-758 step 2/8 prepare: finished
+2026-12-23T12:42:02.271Z workflow: job 1e5505f2-758 step 3/8 fix: started
+2026-12-23T12:42:55.583Z fixer: job 1e5505f2-758: Tirion finished its fix for simple-json-db (session sess_8c28f21c8d88eab4)
+2026-12-23T12:42:55.584Z workflow: job 1e5505f2-758 step 3/8 fix: finished
+2026-12-23T12:42:55.589Z workflow: job 1e5505f2-758 step 4/8 check: started
+2026-12-23T12:42:58.489Z check: job 1e5505f2-758: 89 changed lines; tests passed; library attacks passed
+2026-12-23T12:42:58.489Z workflow: job 1e5505f2-758 step 4/8 check: finished
+2026-12-23T12:42:58.495Z workflow: job 1e5505f2-758 step 5/8 review: started
+2026-12-23T12:43:16.293Z workflow: job 1e5505f2-758 step 5/8 review: finished
+2026-12-23T12:43:16.300Z workflow: job 1e5505f2-758 step 6/8 publish: started
+2026-12-23T12:43:16.301Z reviewer: job 1e5505f2-758: rejected: The new symlink handling resolves only one link. If the database path points to another symlink, the rename replaces that second symlink rather than updating its ultimate target, changing the existing symlink behavior. The kill-test results do not cover this compatibility issue.
+2026-12-23T12:43:16.302Z workflow: job 1e5505f2-758 step 6/8 publish: finished
+2026-12-23T12:43:16.309Z workflow: job 1e5505f2-758 step 7/8 gate: started
+2026-12-23T12:43:16.313Z workflow: job 1e5505f2-758 step 7/8 gate: finished
+2026-12-23T12:43:16.323Z workflow: job 1e5505f2-758 step 8/8 settle: started
+2026-12-23T12:43:16.940Z settle: job 1e5505f2-758: rejected — The new symlink handling resolves only one link. If the database path points to another symlink, the rename replaces that second symlink rather than updating its ultimate target, changing the existing symlink behavior. The kill-test results do not cover this compatibility issue.
+2026-12-23T12:43:16.940Z workflow: job 1e5505f2-758 step 8/8 settle: finished
+2026-12-23T12:43:22.437Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:46:49.753Z shift: still working: killing every library at every point of a save
+2026-12-23T12:46:55.024Z workflow: job 2aa70453-7b9 step 1/8 scout: started
+2026-12-23T12:47:08.360Z workflow: job 2aa70453-7b9 step 1/8 scout: finished
+2026-12-23T12:47:08.367Z workflow: job 2aa70453-7b9 step 2/8 prepare: started
+2026-12-23T12:47:08.375Z scout: chose simple-json-db:set: It loses previously stored, unchanged data in 3 of 5 kill scenarios, making it a high-impact and clearly demonstrated data-loss issue.
+2026-12-23T12:47:08.761Z workflow: job 2aa70453-7b9 step 2/8 prepare: finished
+2026-12-23T12:47:08.770Z workflow: job 2aa70453-7b9 step 3/8 fix: started
+2026-12-23T12:48:02.113Z fixer: job 2aa70453-7b9: Tirion finished its fix for simple-json-db (session sess_6720a5be1a0c8d16)
+2026-12-23T12:48:02.113Z workflow: job 2aa70453-7b9 step 3/8 fix: finished
+2026-12-23T12:48:02.120Z workflow: job 2aa70453-7b9 step 4/8 check: started
+2026-12-23T12:48:05.085Z check: job 2aa70453-7b9: 69 changed lines; tests passed; library attacks passed
+2026-12-23T12:48:05.085Z workflow: job 2aa70453-7b9 step 4/8 check: finished
+2026-12-23T12:48:05.091Z workflow: job 2aa70453-7b9 step 5/8 review: started
+2026-12-23T12:48:18.755Z workflow: job 2aa70453-7b9 step 5/8 review: finished
+2026-12-23T12:48:18.765Z workflow: job 2aa70453-7b9 step 6/8 publish: started
+2026-12-23T12:48:18.768Z reviewer: job 2aa70453-7b9: rejected: In asyncWrite mode, resolveTarget() and temporaryPath() run before any callback-based error handling. If path resolution fails (for example, lstat/readlink errors or a symlink loop), sync() now throws synchronously instead of reporting the error through the existing asynchronous callback path. That changes async error behavior, so the stated compatibility requirement is not met.
+2026-12-23T12:48:18.768Z workflow: job 2aa70453-7b9 step 6/8 publish: finished
+2026-12-23T12:48:18.774Z workflow: job 2aa70453-7b9 step 7/8 gate: started
+2026-12-23T12:48:18.776Z workflow: job 2aa70453-7b9 step 7/8 gate: finished
+2026-12-23T12:48:18.782Z workflow: job 2aa70453-7b9 step 8/8 settle: started
+2026-12-23T12:48:19.281Z settle: job 2aa70453-7b9: rejected — In asyncWrite mode, resolveTarget() and temporaryPath() run before any callback-based error handling. If path resolution fails (for example, lstat/readlink errors or a symlink loop), sync() now throws synchronously instead of reporting the error through the existing asynchronous callback path. That changes async error behavior, so the stated compatibility requirement is not met.
+2026-12-23T12:48:19.283Z workflow: job 2aa70453-7b9 step 8/8 settle: finished
+2026-12-23T12:48:24.880Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:51:55.033Z workflow: job 86a08b7d-394 step 1/8 scout: started
+2026-12-23T12:52:05.297Z workflow: job 86a08b7d-394 step 1/8 scout: finished
+2026-12-23T12:52:05.302Z workflow: job 86a08b7d-394 step 2/8 prepare: started
+2026-12-23T12:52:05.311Z scout: chose data-store:set: Three of five kill points lose data that was not being changed, making this a clear, actionable data-loss issue.
+2026-12-23T12:52:05.677Z workflow: job 86a08b7d-394 step 2/8 prepare: finished
+2026-12-23T12:52:05.685Z workflow: job 86a08b7d-394 step 3/8 fix: started
+2026-12-23T12:52:55.862Z fixer: job 86a08b7d-394: Tirion finished its fix for data-store (session sess_8e4557e1b21d66fb)
+2026-12-23T12:52:55.862Z workflow: job 86a08b7d-394 step 3/8 fix: finished
+2026-12-23T12:52:55.867Z workflow: job 86a08b7d-394 step 4/8 check: started
+2026-12-23T12:52:58.145Z check: job 86a08b7d-394: 40 changed lines; tests passed; library attacks passed
+2026-12-23T12:52:58.146Z workflow: job 86a08b7d-394 step 4/8 check: finished
+2026-12-23T12:52:58.151Z workflow: job 86a08b7d-394 step 5/8 review: started
+2026-12-23T12:53:10.363Z workflow: job 86a08b7d-394 step 5/8 review: finished
+2026-12-23T12:53:10.369Z workflow: job 86a08b7d-394 step 6/8 publish: started
+2026-12-23T12:53:10.371Z reviewer: job 86a08b7d-394: rejected: The atomic temp-file path can change existing file permissions: `openSync` applies the process umask to `stat.mode & 0o777`, so a restrictive umask may make the replacement more restrictive than the original. The diff does not preserve the required file-permission behavior.
+2026-12-23T12:53:10.371Z workflow: job 86a08b7d-394 step 6/8 publish: finished
+2026-12-23T12:53:10.377Z workflow: job 86a08b7d-394 step 7/8 gate: started
+2026-12-23T12:53:10.378Z workflow: job 86a08b7d-394 step 7/8 gate: finished
+2026-12-23T12:53:10.384Z workflow: job 86a08b7d-394 step 8/8 settle: started
+2026-12-23T12:53:10.859Z settle: job 86a08b7d-394: rejected — The atomic temp-file path can change existing file permissions: `openSync` applies the process umask to `stat.mode & 0o777`, so a restrictive umask may make the replacement more restrictive than the original. The diff does not preserve the required file-permission behavior.
+2026-12-23T12:53:10.859Z workflow: job 86a08b7d-394 step 8/8 settle: finished
+2026-12-23T12:53:16.378Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T12:56:49.812Z shift: still working: killing every library at every point of a save
+2026-12-23T12:56:55.040Z workflow: job 5e84d3ae-867 step 1/8 scout: started
+2026-12-23T12:57:07.973Z workflow: job 5e84d3ae-867 step 1/8 scout: finished
+2026-12-23T12:57:07.979Z workflow: job 5e84d3ae-867 step 2/8 prepare: started
+2026-12-23T12:57:07.987Z scout: chose data-store:del: It causes loss of data beyond the requested deletion in 3 of 5 kill tests, directly demonstrating that an interrupted delete can destroy unrelated data.
+2026-12-23T12:57:08.455Z workflow: job 5e84d3ae-867 step 2/8 prepare: finished
+2026-12-23T12:57:08.471Z workflow: job 5e84d3ae-867 step 3/8 fix: started
+2026-12-23T12:57:52.026Z fixer: job 5e84d3ae-867: Tirion finished its fix for data-store (session sess_1d929e23bb76af4d)
+2026-12-23T12:57:52.027Z workflow: job 5e84d3ae-867 step 3/8 fix: finished
+2026-12-23T12:57:52.035Z workflow: job 5e84d3ae-867 step 4/8 check: started
+2026-12-23T12:57:54.225Z check: job 5e84d3ae-867: 42 changed lines; tests passed; library attacks passed
+2026-12-23T12:57:54.225Z workflow: job 5e84d3ae-867 step 4/8 check: finished
+2026-12-23T12:57:54.231Z workflow: job 5e84d3ae-867 step 5/8 review: started
+2026-12-23T12:58:04.560Z workflow: job 5e84d3ae-867 step 5/8 review: finished
+2026-12-23T12:58:04.567Z workflow: job 5e84d3ae-867 step 6/8 publish: started
+2026-12-23T12:58:04.569Z reviewer: job 5e84d3ae-867: rejected: A dangling symlink whose target’s parent directory is missing can be replaced by a regular file. In writeTarget(), realpath and the subsequent target-directory realpath both fail with ENOENT; the fallback returns this.path, so rename replaces the symlink. The previous writeFileSync would have failed while leaving the symlink intact, violating the requirement to preserve symlink behavior.
+2026-12-23T12:58:04.570Z workflow: job 5e84d3ae-867 step 6/8 publish: finished
+2026-12-23T12:58:04.576Z workflow: job 5e84d3ae-867 step 7/8 gate: started
+2026-12-23T12:58:04.577Z workflow: job 5e84d3ae-867 step 7/8 gate: finished
+2026-12-23T12:58:04.616Z workflow: job 5e84d3ae-867 step 8/8 settle: started
+2026-12-23T12:58:05.094Z settle: job 5e84d3ae-867: rejected — A dangling symlink whose target’s parent directory is missing can be replaced by a regular file. In writeTarget(), realpath and the subsequent target-directory realpath both fail with ENOENT; the fallback returns this.path, so rename replaces the symlink. The previous writeFileSync would have failed while leaving the symlink intact, violating the requirement to preserve symlink behavior.
+2026-12-23T12:58:05.094Z workflow: job 5e84d3ae-867 step 8/8 settle: finished
+2026-12-23T12:58:10.791Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:01:55.129Z workflow: job a7029735-0aa step 1/8 scout: started
+2026-12-23T13:02:04.201Z workflow: job a7029735-0aa step 1/8 scout: finished
+2026-12-23T13:02:04.210Z workflow: job a7029735-0aa step 2/8 prepare: started
+2026-12-23T13:02:04.218Z scout: chose jsonfile:writeFile: It is a direct, focused write operation with repeated evidence of data loss under interruption, making it a useful target with a relatively contained fix.
+2026-12-23T13:02:04.606Z workflow: job a7029735-0aa step 2/8 prepare: finished
+2026-12-23T13:02:04.615Z workflow: job a7029735-0aa step 3/8 fix: started
+2026-12-23T13:03:06.551Z fixer: job a7029735-0aa: Tirion finished its fix for jsonfile (session sess_1c2cee1f1aeac602)
+2026-12-23T13:03:06.552Z workflow: job a7029735-0aa step 3/8 fix: finished
+2026-12-23T13:03:06.557Z workflow: job a7029735-0aa step 4/8 check: started
+2026-12-23T13:03:06.810Z workflow: job a7029735-0aa step 4/8 check: finished
+2026-12-23T13:03:06.823Z workflow: job a7029735-0aa step 5/8 review: started
+2026-12-23T13:03:19.589Z workflow: job a7029735-0aa step 5/8 review: finished
+2026-12-23T13:03:19.595Z workflow: job a7029735-0aa step 6/8 publish: started
+2026-12-23T13:03:19.597Z workflow: job a7029735-0aa step 6/8 publish: finished
+2026-12-23T13:03:19.603Z workflow: job a7029735-0aa step 7/8 gate: started
+2026-12-23T13:03:19.605Z workflow: job a7029735-0aa step 7/8 gate: finished
+2026-12-23T13:03:19.619Z workflow: job a7029735-0aa step 8/8 settle: started
+2026-12-23T13:03:20.088Z settle: job a7029735-0aa: rejected — check: library tests failed: )
+✔ data-store leaves only its data file (1.246913ms)
+✔ node-persist set/get/remove/keys/values/length/clear (5.84974ms)
+✔ node-persist updateItem changes a value (3.523295ms)
+✔ node-persist parallel setItem leaves a valid value (3.077909ms)
+✔ node-persist second create instance reads persisted values (2.206219ms)
+✔ node-persist expires a TTL item (11.602607ms)
+✔ node-persist directory contains exactly one file per key (1.381672ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 30
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.686162
+
+✖ failing tests:
+
+test at test/libraries.test.js:48:1
+✖ jsonfile preserves an existing file mode for both writers (4.162318ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  422 !== 416
+  
+      at file:///workspaces/night-crew/test/libraries.test.js:51:30
+      at async inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 416,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+2026-12-23T13:03:20.089Z workflow: job a7029735-0aa step 8/8 settle: finished
+2026-12-23T13:03:25.692Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:06:49.912Z shift: still working: killing every library at every point of a save
+2026-12-23T13:06:55.126Z workflow: job 48658d60-d0b step 1/8 scout: started
+2026-12-23T13:07:05.980Z workflow: job 48658d60-d0b step 1/8 scout: finished
+2026-12-23T13:07:05.986Z workflow: job 48658d60-d0b step 2/8 prepare: started
+2026-12-23T13:07:05.997Z scout: chose jsonfile:writeFileSync: It is a focused, single-operation data-loss issue with direct evidence that interrupted writes can make the file unreadable. Addressing this one operation keeps the scope narrow.
+2026-12-23T13:07:06.357Z workflow: job 48658d60-d0b step 2/8 prepare: finished
+2026-12-23T13:07:06.365Z workflow: job 48658d60-d0b step 3/8 fix: started
+2026-12-23T13:07:48.363Z fixer: job 48658d60-d0b: Tirion finished its fix for jsonfile (session sess_57072c5214556846)
+2026-12-23T13:07:48.363Z workflow: job 48658d60-d0b step 3/8 fix: finished
+2026-12-23T13:07:48.368Z workflow: job 48658d60-d0b step 4/8 check: started
+2026-12-23T13:07:49.731Z check: job 48658d60-d0b: 54 changed lines; tests passed; library attacks passed
+2026-12-23T13:07:49.731Z workflow: job 48658d60-d0b step 4/8 check: finished
+2026-12-23T13:07:49.739Z workflow: job 48658d60-d0b step 5/8 review: started
+2026-12-23T13:08:06.482Z workflow: job 48658d60-d0b step 5/8 review: finished
+2026-12-23T13:08:06.489Z workflow: job 48658d60-d0b step 6/8 publish: started
+2026-12-23T13:08:06.491Z reviewer: job 48658d60-d0b: rejected: The change does not preserve existing file permissions under a restrictive process umask. It passes the existing mode to creation of the temporary file, but that mode is still masked by umask; renaming the temp file can therefore replace (for example) a 0666 file with a 0600 file. The sync path also returns renameSync's result instead of writeFileSync's result, changing observable behavior for custom fs implementations.
+2026-12-23T13:08:06.492Z workflow: job 48658d60-d0b step 6/8 publish: finished
+2026-12-23T13:08:06.498Z workflow: job 48658d60-d0b step 7/8 gate: started
+2026-12-23T13:08:06.499Z workflow: job 48658d60-d0b step 7/8 gate: finished
+2026-12-23T13:08:06.505Z workflow: job 48658d60-d0b step 8/8 settle: started
+2026-12-23T13:08:06.958Z settle: job 48658d60-d0b: rejected — The change does not preserve existing file permissions under a restrictive process umask. It passes the existing mode to creation of the temporary file, but that mode is still masked by umask; renaming the temp file can therefore replace (for example) a 0666 file with a 0600 file. The sync path also returns renameSync's result instead of writeFileSync's result, changing observable behavior for custom fs implementations.
+2026-12-23T13:08:06.959Z workflow: job 48658d60-d0b step 8/8 settle: finished
+2026-12-23T13:08:12.674Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:11:55.215Z workflow: job 9484cdc6-79f step 1/8 scout: started
+2026-12-23T13:12:06.468Z workflow: job 9484cdc6-79f step 1/8 scout: finished
+2026-12-23T13:12:06.474Z workflow: job 9484cdc6-79f step 2/8 prepare: started
+2026-12-23T13:12:06.483Z scout: chose jsonfile:writeFileSync: It has the same clear crash-loss pattern as the other candidates, but is scoped to one operation and file, making it the safest focused issue to address.
+2026-12-23T13:12:06.847Z workflow: job 9484cdc6-79f step 2/8 prepare: finished
+2026-12-23T13:12:06.856Z workflow: job 9484cdc6-79f step 3/8 fix: started
+2026-12-23T13:13:02.663Z fixer: job 9484cdc6-79f: Tirion finished its fix for jsonfile (session sess_1e5eb1e3ee3eb80c)
+2026-12-23T13:13:02.663Z workflow: job 9484cdc6-79f step 3/8 fix: finished
+2026-12-23T13:13:02.668Z workflow: job 9484cdc6-79f step 4/8 check: started
+2026-12-23T13:13:04.208Z check: job 9484cdc6-79f: 76 changed lines; tests passed; library attacks passed
+2026-12-23T13:13:04.208Z workflow: job 9484cdc6-79f step 4/8 check: finished
+2026-12-23T13:13:04.214Z workflow: job 9484cdc6-79f step 5/8 review: started
+2026-12-23T13:13:16.669Z workflow: job 9484cdc6-79f step 5/8 review: finished
+2026-12-23T13:13:16.675Z workflow: job 9484cdc6-79f step 6/8 publish: started
+2026-12-23T13:13:16.677Z reviewer: job 9484cdc6-79f: rejected: The change does not preserve write options. For `flag: 'wx'`, it writes a temp file and renames it over the target, so an existing target may be overwritten instead of raising `EEXIST`. Append-style flags are also not honored: copying the old file and then writing from the start can overwrite its contents. Symlink handling changes for dangling links, which can be replaced rather than followed. These are public behavior changes despite the improved kill-test results.
+2026-12-23T13:13:16.677Z workflow: job 9484cdc6-79f step 6/8 publish: finished
+2026-12-23T13:13:16.682Z workflow: job 9484cdc6-79f step 7/8 gate: started
+2026-12-23T13:13:16.684Z workflow: job 9484cdc6-79f step 7/8 gate: finished
+2026-12-23T13:13:16.689Z workflow: job 9484cdc6-79f step 8/8 settle: started
+2026-12-23T13:13:17.162Z settle: job 9484cdc6-79f: rejected — The change does not preserve write options. For `flag: 'wx'`, it writes a temp file and renames it over the target, so an existing target may be overwritten instead of raising `EEXIST`. Append-style flags are also not honored: copying the old file and then writing from the start can overwrite its contents. Symlink handling changes for dangling links, which can be replaced rather than followed. These are public behavior changes despite the improved kill-test results.
+2026-12-23T13:13:17.163Z workflow: job 9484cdc6-79f step 8/8 settle: finished
+2026-12-23T13:13:22.668Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:16:50.004Z shift: still working: killing every library at every point of a save
+2026-12-23T13:16:55.225Z workflow: job e047ed5c-435 step 1/8 scout: started
+2026-12-23T13:17:05.021Z workflow: job e047ed5c-435 step 1/8 scout: finished
+2026-12-23T13:17:05.026Z workflow: job e047ed5c-435 step 2/8 prepare: started
+2026-12-23T13:17:05.035Z scout: chose simple-json-db:delete: It has reproducible data loss in 3 of 5 kills, including loss of data that was not being changed.
+2026-12-23T13:17:05.396Z workflow: job e047ed5c-435 step 2/8 prepare: finished
+2026-12-23T13:17:05.410Z workflow: job e047ed5c-435 step 3/8 fix: started
+2026-12-23T13:18:07.903Z fixer: job e047ed5c-435: Tirion finished its fix for simple-json-db (session sess_1a3d8eb955bf755d)
+2026-12-23T13:18:07.904Z workflow: job e047ed5c-435 step 3/8 fix: finished
+2026-12-23T13:18:07.912Z workflow: job e047ed5c-435 step 4/8 check: started
+2026-12-23T13:18:10.785Z check: job e047ed5c-435: 90 changed lines; tests passed; library attacks passed
+2026-12-23T13:18:10.786Z workflow: job e047ed5c-435 step 4/8 check: finished
+2026-12-23T13:18:10.791Z workflow: job e047ed5c-435 step 5/8 review: started
+2026-12-23T13:18:28.532Z workflow: job e047ed5c-435 step 5/8 review: finished
+2026-12-23T13:18:28.538Z workflow: job e047ed5c-435 step 6/8 publish: started
+2026-12-23T13:18:28.540Z reviewer: job e047ed5c-435: rejected: `sync()` now stringifies before the synchronous write `try` block. If `options.stringify` throws, callers receive the raw exception instead of the previously wrapped `Error while writing to path ...` error, changing error reporting.
+2026-12-23T13:18:28.540Z workflow: job e047ed5c-435 step 6/8 publish: finished
+2026-12-23T13:18:28.546Z workflow: job e047ed5c-435 step 7/8 gate: started
+2026-12-23T13:18:28.548Z workflow: job e047ed5c-435 step 7/8 gate: finished
+2026-12-23T13:18:28.553Z workflow: job e047ed5c-435 step 8/8 settle: started
+2026-12-23T13:18:29.275Z settle: job e047ed5c-435: rejected — `sync()` now stringifies before the synchronous write `try` block. If `options.stringify` throws, callers receive the raw exception instead of the previously wrapped `Error while writing to path ...` error, changing error reporting.
+2026-12-23T13:18:29.275Z workflow: job e047ed5c-435 step 8/8 settle: finished
+2026-12-23T13:18:34.798Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:21:55.322Z workflow: job 8d5b2a52-86d step 1/8 scout: started
+2026-12-23T13:22:07.918Z workflow: job 8d5b2a52-86d step 1/8 scout: finished
+2026-12-23T13:22:07.926Z workflow: job 8d5b2a52-86d step 2/8 prepare: started
+2026-12-23T13:22:07.935Z scout: chose data-store:del: Three of five kills lost data, including data that was not being changed; this is a clear, reproducible data-loss issue.
+2026-12-23T13:22:08.290Z workflow: job 8d5b2a52-86d step 2/8 prepare: finished
+2026-12-23T13:22:08.300Z workflow: job 8d5b2a52-86d step 3/8 fix: started
+2026-12-23T13:22:48.029Z fixer: job 8d5b2a52-86d: Tirion finished its fix for data-store (session sess_a1f2153df84dfeb8)
+2026-12-23T13:22:48.030Z workflow: job 8d5b2a52-86d step 3/8 fix: finished
+2026-12-23T13:22:48.036Z workflow: job 8d5b2a52-86d step 4/8 check: started
+2026-12-23T13:22:50.171Z check: job 8d5b2a52-86d: 39 changed lines; tests passed; library attacks passed
+2026-12-23T13:22:50.172Z workflow: job 8d5b2a52-86d step 4/8 check: finished
+2026-12-23T13:22:50.177Z workflow: job 8d5b2a52-86d step 5/8 review: started
+2026-12-23T13:23:06.594Z workflow: job 8d5b2a52-86d step 5/8 review: finished
+2026-12-23T13:23:06.600Z workflow: job 8d5b2a52-86d step 6/8 publish: started
+2026-12-23T13:23:06.602Z reviewer: job 8d5b2a52-86d: rejected: Atomic replacement prevents the reported data loss, but replacing an existing regular file creates a new inode owned by the writing process and drops any existing ACLs or extended attributes. That changes file-access behavior, so file permissions are not fully preserved.
+2026-12-23T13:23:06.603Z workflow: job 8d5b2a52-86d step 6/8 publish: finished
+2026-12-23T13:23:06.609Z workflow: job 8d5b2a52-86d step 7/8 gate: started
+2026-12-23T13:23:06.610Z workflow: job 8d5b2a52-86d step 7/8 gate: finished
+2026-12-23T13:23:06.618Z workflow: job 8d5b2a52-86d step 8/8 settle: started
+2026-12-23T13:23:07.112Z settle: job 8d5b2a52-86d: rejected — Atomic replacement prevents the reported data loss, but replacing an existing regular file creates a new inode owned by the writing process and drops any existing ACLs or extended attributes. That changes file-access behavior, so file permissions are not fully preserved.
+2026-12-23T13:23:07.113Z workflow: job 8d5b2a52-86d step 8/8 settle: finished
+2026-12-23T13:23:12.713Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:26:50.097Z shift: still working: killing every library at every point of a save
+2026-12-23T13:26:55.325Z workflow: job 992e043a-32c step 1/8 scout: started
+2026-12-23T13:27:04.879Z workflow: job 992e043a-32c step 1/8 scout: finished
+2026-12-23T13:27:04.884Z workflow: job 992e043a-32c step 2/8 prepare: started
+2026-12-23T13:27:04.892Z scout: chose jsonfile:writeFileSync: It has a clear data-loss failure and is the narrowest candidate to address; the evidence reports failures in 2 of 5 kills, versus 3 of 5 for the others.
+2026-12-23T13:27:05.261Z workflow: job 992e043a-32c step 2/8 prepare: finished
+2026-12-23T13:27:05.270Z workflow: job 992e043a-32c step 3/8 fix: started
+2026-12-23T13:27:50.835Z fixer: job 992e043a-32c: Tirion finished its fix for jsonfile (session sess_dcc4ce0b95d891c1)
+2026-12-23T13:27:50.835Z workflow: job 992e043a-32c step 3/8 fix: finished
+2026-12-23T13:27:50.840Z workflow: job 992e043a-32c step 4/8 check: started
+2026-12-23T13:27:52.302Z check: job 992e043a-32c: 64 changed lines; tests passed; library attacks passed
+2026-12-23T13:27:52.302Z workflow: job 992e043a-32c step 4/8 check: finished
+2026-12-23T13:27:52.312Z workflow: job 992e043a-32c step 5/8 review: started
+2026-12-23T13:28:09.283Z workflow: job 992e043a-32c step 5/8 review: finished
+2026-12-23T13:28:09.289Z workflow: job 992e043a-32c step 6/8 publish: started
+2026-12-23T13:28:09.291Z reviewer: job 992e043a-32c: rejected: The change replaces the target inode via rename, so it does not preserve all existing-file metadata or filesystem behavior. In particular, it can discard ownership, ACLs, extended attributes, and hard-link relationships; copying mode bits alone does not preserve file permissions in all cases. It also changes writes through symlinks to replace the resolved destination rather than updating the symlink path, which can differ under races. The diff therefore does not establish the required compatibility.
+2026-12-23T13:28:09.291Z workflow: job 992e043a-32c step 6/8 publish: finished
+2026-12-23T13:28:09.297Z workflow: job 992e043a-32c step 7/8 gate: started
+2026-12-23T13:28:09.298Z workflow: job 992e043a-32c step 7/8 gate: finished
+2026-12-23T13:28:09.303Z workflow: job 992e043a-32c step 8/8 settle: started
+2026-12-23T13:28:09.788Z settle: job 992e043a-32c: rejected — The change replaces the target inode via rename, so it does not preserve all existing-file metadata or filesystem behavior. In particular, it can discard ownership, ACLs, extended attributes, and hard-link relationships; copying mode bits alone does not preserve file permissions in all cases. It also changes writes through symlinks to replace the resolved destination rather than updating the symlink path, which can differ under races. The diff therefore does not establish the required compatibility.
+2026-12-23T13:28:09.789Z workflow: job 992e043a-32c step 8/8 settle: finished
+2026-12-23T13:28:15.342Z breaker: attacked main at every kill point: 31 of 57 kills lost data
+2026-12-23T13:31:55.425Z workflow: job 7d7868d5-82b step 1/8 scout: started
+2026-12-23T13:32:05.194Z workflow: job 7d7868d5-82b step 1/8 scout: finished
+2026-12-23T13:32:05.199Z workflow: job 7d7868d5-82b step 2/8 prepare: started
+2026-12-23T13:32:05.221Z scout: chose data-store:writeFile: The evidence shows interrupted writes can destroy previously stored data, including cases where the file becomes unreadable. This is a clear data-loss issue in a direct write operation.
+2026-12-23T13:32:05.578Z workflow: job 7d7868d5-82b step 2/8 prepare: finished
+2026-12-23T13:32:05.594Z workflow: job 7d7868d5-82b step 3/8 fix: started
+2026-12-23T13:32:49.213Z fixer: job 7d7868d5-82b: Tirion finished its fix for data-store (session sess_a8acf87c2046c6d5)
+2026-12-23T13:32:49.214Z workflow: job 7d7868d5-82b step 3/8 fix: finished
+2026-12-23T13:32:49.219Z workflow: job 7d7868d5-82b step 4/8 check: started
+2026-12-23T13:32:51.553Z check: job 7d7868d5-82b: 47 changed lines; tests passed; library attacks passed
+2026-12-23T13:32:51.554Z workflow: job 7d7868d5-82b step 4/8 check: finished
+2026-12-23T13:32:51.559Z workflow: job 7d7868d5-82b step 5/8 review: started
+2026-12-23T13:33:03.147Z workflow: job 7d7868d5-82b step 5/8 review: finished
+2026-12-23T13:33:03.153Z workflow: job 7d7868d5-82b step 6/8 publish: started
+2026-12-23T13:33:03.155Z reviewer: job 7d7868d5-82b: approved: The change preserves the synchronous API and error propagation, keeps existing target permissions (and uses 0600 for a new target), and resolves both existing and dangling symlinks to write to their targets. Writing to a same-directory temporary file and renaming it prevents the partial-file data loss shown in the issue.
+2026-12-23T13:33:08.718Z publish: job 7d7868d5-82b: https://github.com/Iyanuoluwayemi/night-crew/pull/7
+2026-12-23T13:33:08.719Z workflow: job 7d7868d5-82b step 6/8 publish: finished
+2026-12-23T13:33:08.729Z workflow: job 7d7868d5-82b step 7/8 gate: started
+2026-12-23T13:33:09.366Z gate: waiting for PR 7 quality gate
+2026-12-23T13:33:50.454Z gate: job 7d7868d5-82b: OK
+2026-12-23T13:33:50.454Z workflow: job 7d7868d5-82b step 7/8 gate: finished
+2026-12-23T13:33:50.462Z workflow: job 7d7868d5-82b step 8/8 settle: started
+2026-12-23T13:33:55.311Z settle: job 7d7868d5-82b: merged
+2026-12-23T13:33:55.312Z workflow: job 7d7868d5-82b step 8/8 settle: finished
+2026-12-23T13:34:01.559Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T13:36:50.104Z shift: still working: killing every library at every point of a save
+2026-12-23T13:36:55.391Z workflow: job 227399ad-f24 step 1/8 scout: started
+2026-12-23T13:37:05.717Z workflow: job 227399ad-f24 step 1/8 scout: finished
+2026-12-23T13:37:05.727Z workflow: job 227399ad-f24 step 2/8 prepare: started
+2026-12-23T13:37:05.735Z scout: chose simple-json-db:setAsync: It has clear evidence of both unchanged data being lost and the file becoming unreadable after interrupted writes, making it a high-impact, actionable data-integrity issue.
+2026-12-23T13:37:06.087Z workflow: job 227399ad-f24 step 2/8 prepare: finished
+2026-12-23T13:37:06.097Z workflow: job 227399ad-f24 step 3/8 fix: started
+2026-12-23T13:37:56.041Z fixer: job 227399ad-f24: Tirion finished its fix for simple-json-db (session sess_61c139f50a60c3a3)
+2026-12-23T13:37:56.041Z workflow: job 227399ad-f24 step 3/8 fix: finished
+2026-12-23T13:37:56.045Z workflow: job 227399ad-f24 step 4/8 check: started
+2026-12-23T13:37:58.846Z check: job 227399ad-f24: 101 changed lines; tests passed; library attacks passed
+2026-12-23T13:37:58.846Z workflow: job 227399ad-f24 step 4/8 check: finished
+2026-12-23T13:37:58.851Z workflow: job 227399ad-f24 step 5/8 review: started
+2026-12-23T13:38:16.038Z workflow: job 227399ad-f24 step 5/8 review: finished
+2026-12-23T13:38:16.051Z workflow: job 227399ad-f24 step 6/8 publish: started
+2026-12-23T13:38:16.052Z reviewer: job 227399ad-f24: rejected: The atomic-temp-file approach addresses the reported data-loss issue, and the diff preserves the target’s permission bits and resolves symlinks before replacing the target. However, asyncWrite changes stringify-error timing: previously, a stringify exception escaped synchronously from sync(); now it is rethrown on nextTick. That changes observable error behavior, contrary to the instruction to preserve error reporting and sync/async behavior.
+2026-12-23T13:38:16.053Z workflow: job 227399ad-f24 step 6/8 publish: finished
+2026-12-23T13:38:16.061Z workflow: job 227399ad-f24 step 7/8 gate: started
+2026-12-23T13:38:16.063Z workflow: job 227399ad-f24 step 7/8 gate: finished
+2026-12-23T13:38:16.069Z workflow: job 227399ad-f24 step 8/8 settle: started
+2026-12-23T13:38:16.824Z settle: job 227399ad-f24: rejected — The atomic-temp-file approach addresses the reported data-loss issue, and the diff preserves the target’s permission bits and resolves symlinks before replacing the target. However, asyncWrite changes stringify-error timing: previously, a stringify exception escaped synchronously from sync(); now it is rethrown on nextTick. That changes observable error behavior, contrary to the instruction to preserve error reporting and sync/async behavior.
+2026-12-23T13:38:16.824Z workflow: job 227399ad-f24 step 8/8 settle: finished
+2026-12-23T13:38:22.863Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T13:41:55.480Z workflow: job 2e279d9d-47c step 1/8 scout: started
+2026-12-23T13:42:04.147Z workflow: job 2e279d9d-47c step 1/8 scout: finished
+2026-12-23T13:42:04.152Z workflow: job 2e279d9d-47c step 2/8 prepare: started
+2026-12-23T13:42:04.161Z scout: chose simple-json-db:setAsync: It reports loss of data that was not being changed, including cases where the file becomes unreadable, making it a clear and high-impact data-loss issue.
+2026-12-23T13:42:04.541Z workflow: job 2e279d9d-47c step 2/8 prepare: finished
+2026-12-23T13:42:04.551Z workflow: job 2e279d9d-47c step 3/8 fix: started
+2026-12-23T13:43:03.526Z fixer: job 2e279d9d-47c: Tirion finished its fix for simple-json-db (session sess_9991697f6f13a49e)
+2026-12-23T13:43:03.527Z workflow: job 2e279d9d-47c step 3/8 fix: finished
+2026-12-23T13:43:03.532Z workflow: job 2e279d9d-47c step 4/8 check: started
+2026-12-23T13:43:03.788Z workflow: job 2e279d9d-47c step 4/8 check: finished
+2026-12-23T13:43:03.794Z workflow: job 2e279d9d-47c step 5/8 review: started
+2026-12-23T13:43:18.394Z workflow: job 2e279d9d-47c step 5/8 review: finished
+2026-12-23T13:43:18.400Z workflow: job 2e279d9d-47c step 6/8 publish: started
+2026-12-23T13:43:18.401Z workflow: job 2e279d9d-47c step 6/8 publish: finished
+2026-12-23T13:43:18.408Z workflow: job 2e279d9d-47c step 7/8 gate: started
+2026-12-23T13:43:18.409Z workflow: job 2e279d9d-47c step 7/8 gate: finished
+2026-12-23T13:43:18.420Z workflow: job 2e279d9d-47c step 8/8 settle: started
+2026-12-23T13:43:18.916Z settle: job 2e279d9d-47c: rejected — check: library tests failed: le mode (6.214105ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  422 !== 416
+  
+      at file:///workspaces/night-crew/test/libraries.test.js:103:40
+      at async inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 422,
+    expected: 416,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/libraries.test.js:105:1
+✖ simple-json-db saves through and retains symlink (3.498144ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at file:///workspaces/night-crew/test/libraries.test.js:107:40
+      at async inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+2026-12-23T13:43:18.918Z workflow: job 2e279d9d-47c step 8/8 settle: finished
+2026-12-23T13:43:24.975Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T13:46:50.202Z shift: still working: killing every library at every point of a save
+2026-12-23T13:46:55.488Z workflow: job 631f1129-bc5 step 1/8 scout: started
+2026-12-23T13:47:03.395Z workflow: job 631f1129-bc5 step 1/8 scout: finished
+2026-12-23T13:47:03.402Z workflow: job 631f1129-bc5 step 2/8 prepare: started
+2026-12-23T13:47:03.417Z scout: chose simple-json-db:setAsync: It has clear evidence of data loss, including loss of unchanged data and files rendered unreadable by torn writes; fixing its write path may also protect the library’s other write operations.
+2026-12-23T13:47:03.807Z workflow: job 631f1129-bc5 step 2/8 prepare: finished
+2026-12-23T13:47:03.817Z workflow: job 631f1129-bc5 step 3/8 fix: started
+2026-12-23T13:47:48.941Z fixer: job 631f1129-bc5: Tirion finished its fix for simple-json-db (session sess_2989ec7fb116f05a)
+2026-12-23T13:47:48.942Z workflow: job 631f1129-bc5 step 3/8 fix: finished
+2026-12-23T13:47:48.947Z workflow: job 631f1129-bc5 step 4/8 check: started
+2026-12-23T13:47:51.686Z check: job 631f1129-bc5: 71 changed lines; tests passed; library attacks passed
+2026-12-23T13:47:51.687Z workflow: job 631f1129-bc5 step 4/8 check: finished
+2026-12-23T13:47:51.693Z workflow: job 631f1129-bc5 step 5/8 review: started
+2026-12-23T13:48:04.245Z workflow: job 631f1129-bc5 step 5/8 review: finished
+2026-12-23T13:48:04.251Z workflow: job 631f1129-bc5 step 6/8 publish: started
+2026-12-23T13:48:04.253Z reviewer: job 631f1129-bc5: rejected: The atomic replacement does not preserve existing file permissions: passing the old mode to `open` still applies the process umask, so the renamed file can have fewer permissions than before. This violates the requirement to keep file permissions unchanged.
+2026-12-23T13:48:04.254Z workflow: job 631f1129-bc5 step 6/8 publish: finished
+2026-12-23T13:48:04.260Z workflow: job 631f1129-bc5 step 7/8 gate: started
+2026-12-23T13:48:04.261Z workflow: job 631f1129-bc5 step 7/8 gate: finished
+2026-12-23T13:48:04.267Z workflow: job 631f1129-bc5 step 8/8 settle: started
+2026-12-23T13:48:04.773Z settle: job 631f1129-bc5: rejected — The atomic replacement does not preserve existing file permissions: passing the old mode to `open` still applies the process umask, so the renamed file can have fewer permissions than before. This violates the requirement to keep file permissions unchanged.
+2026-12-23T13:48:04.773Z workflow: job 631f1129-bc5 step 8/8 settle: finished
+2026-12-23T13:48:10.891Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T13:51:55.553Z workflow: job 9791f56b-564 step 1/8 scout: started
+2026-12-23T13:51:59.488Z workflow: job 9791f56b-564 step 1/8 scout: finished
+2026-12-23T13:51:59.493Z workflow: job 9791f56b-564 step 2/8 prepare: started
+2026-12-23T13:51:59.504Z scout: chose simple-json-db:delete: Deleting one key should not erase unrelated data; the evidence explicitly shows unchanged data is lost, making this the clearest and most narrowly scoped issue.
+2026-12-23T13:51:59.890Z workflow: job 9791f56b-564 step 2/8 prepare: finished
+2026-12-23T13:51:59.898Z workflow: job 9791f56b-564 step 3/8 fix: started
+2026-12-23T13:52:56.282Z fixer: job 9791f56b-564: Tirion finished its fix for simple-json-db (session sess_94c048ce96198386)
+2026-12-23T13:52:56.283Z workflow: job 9791f56b-564 step 3/8 fix: finished
+2026-12-23T13:52:56.290Z workflow: job 9791f56b-564 step 4/8 check: started
+2026-12-23T13:52:58.894Z check: job 9791f56b-564: 80 changed lines; tests passed; library attacks passed
+2026-12-23T13:52:58.894Z workflow: job 9791f56b-564 step 4/8 check: finished
+2026-12-23T13:52:58.899Z workflow: job 9791f56b-564 step 5/8 review: started
+2026-12-23T13:53:10.697Z workflow: job 9791f56b-564 step 5/8 review: finished
+2026-12-23T13:53:10.703Z workflow: job 9791f56b-564 step 6/8 publish: started
+2026-12-23T13:53:10.707Z reviewer: job 9791f56b-564: rejected: The change adds atomic replacement, but does not preserve the required behavior in all cases. In async mode, `resolvedTarget(filePath)` runs before any callback handling, so path-resolution errors are thrown synchronously instead of reported through the callback. Also, replacing a file with a temporary file can change ownership and other metadata, and the sync and async paths handle temp-file cleanup errors differently. These compatibility gaps mean the public error and file-behavior guarantees are not established.
+2026-12-23T13:53:10.707Z workflow: job 9791f56b-564 step 6/8 publish: finished
+2026-12-23T13:53:10.716Z workflow: job 9791f56b-564 step 7/8 gate: started
+2026-12-23T13:53:10.718Z workflow: job 9791f56b-564 step 7/8 gate: finished
+2026-12-23T13:53:10.723Z workflow: job 9791f56b-564 step 8/8 settle: started
+2026-12-23T13:53:11.242Z settle: job 9791f56b-564: rejected — The change adds atomic replacement, but does not preserve the required behavior in all cases. In async mode, `resolvedTarget(filePath)` runs before any callback handling, so path-resolution errors are thrown synchronously instead of reported through the callback. Also, replacing a file with a temporary file can change ownership and other metadata, and the sync and async paths handle temp-file cleanup errors differently. These compatibility gaps mean the public error and file-behavior guarantees are not established.
+2026-12-23T13:53:11.242Z workflow: job 9791f56b-564 step 8/8 settle: finished
+2026-12-23T13:53:17.480Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T13:56:50.275Z shift: still working: killing every library at every point of a save
+2026-12-23T13:56:55.557Z workflow: job 17f6a8ae-4b4 step 1/8 scout: started
+2026-12-23T13:57:03.844Z workflow: job 17f6a8ae-4b4 step 1/8 scout: finished
+2026-12-23T13:57:03.850Z workflow: job 17f6a8ae-4b4 step 2/8 prepare: started
+2026-12-23T13:57:03.859Z scout: chose node-persist:setItem: It corrupts the file on interrupted writes, making the library unable to read data; fixing the write path for setItem may also protect updateItem.
+2026-12-23T13:57:04.232Z workflow: job 17f6a8ae-4b4 step 2/8 prepare: finished
+2026-12-23T13:57:04.244Z workflow: job 17f6a8ae-4b4 step 3/8 fix: started
+2026-12-23T13:58:03.818Z fixer: job 17f6a8ae-4b4: Tirion finished its fix for node-persist (session sess_1a73d4c711b38301)
+2026-12-23T13:58:03.819Z workflow: job 17f6a8ae-4b4 step 3/8 fix: finished
+2026-12-23T13:58:03.829Z workflow: job 17f6a8ae-4b4 step 4/8 check: started
+2026-12-23T13:58:05.911Z check: job 17f6a8ae-4b4: 52 changed lines; tests passed; library attacks passed
+2026-12-23T13:58:05.912Z workflow: job 17f6a8ae-4b4 step 4/8 check: finished
+2026-12-23T13:58:05.922Z workflow: job 17f6a8ae-4b4 step 5/8 review: started
+2026-12-23T13:58:19.904Z workflow: job 17f6a8ae-4b4 step 5/8 review: finished
+2026-12-23T13:58:19.913Z workflow: job 17f6a8ae-4b4 step 6/8 publish: started
+2026-12-23T13:58:19.917Z reviewer: job 17f6a8ae-4b4: rejected: The replacement temp file is created with the existing mode, but `open` applies the process umask. If the existing file has permissions masked by that umask (for example, mode 0666 with umask 022), the rename changes its permissions to 0644. Replacing the inode also changes ownership/ACLs and breaks hard-link sharing, unlike writing the existing file in place. The diff therefore does not preserve file behavior as required.
+2026-12-23T13:58:19.918Z workflow: job 17f6a8ae-4b4 step 6/8 publish: finished
+2026-12-23T13:58:19.928Z workflow: job 17f6a8ae-4b4 step 7/8 gate: started
+2026-12-23T13:58:19.931Z workflow: job 17f6a8ae-4b4 step 7/8 gate: finished
+2026-12-23T13:58:19.936Z workflow: job 17f6a8ae-4b4 step 8/8 settle: started
+2026-12-23T13:58:20.394Z settle: job 17f6a8ae-4b4: rejected — The replacement temp file is created with the existing mode, but `open` applies the process umask. If the existing file has permissions masked by that umask (for example, mode 0666 with umask 022), the rename changes its permissions to 0644. Replacing the inode also changes ownership/ACLs and breaks hard-link sharing, unlike writing the existing file in place. The diff therefore does not preserve file behavior as required.
+2026-12-23T13:58:20.394Z workflow: job 17f6a8ae-4b4 step 8/8 settle: finished
+2026-12-23T13:58:26.667Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:01:55.656Z workflow: job 57fff416-f59 step 1/8 scout: started
+2026-12-23T14:02:04.170Z workflow: job 57fff416-f59 step 1/8 scout: finished
+2026-12-23T14:02:04.174Z workflow: job 57fff416-f59 step 2/8 prepare: started
+2026-12-23T14:02:04.184Z scout: chose simple-json-db:sync: It affects persisted data during sync, and the torn-write evidence shows the library can no longer read the file. This is the clearest high-impact issue to prioritize.
+2026-12-23T14:02:04.575Z workflow: job 57fff416-f59 step 2/8 prepare: finished
+2026-12-23T14:02:04.584Z workflow: job 57fff416-f59 step 3/8 fix: started
+2026-12-23T14:03:07.822Z fixer: job 57fff416-f59: Tirion finished its fix for simple-json-db (session sess_f6589a816ef87a41)
+2026-12-23T14:03:07.823Z workflow: job 57fff416-f59 step 3/8 fix: finished
+2026-12-23T14:03:07.830Z workflow: job 57fff416-f59 step 4/8 check: started
+2026-12-23T14:03:08.296Z workflow: job 57fff416-f59 step 4/8 check: finished
+2026-12-23T14:03:08.303Z workflow: job 57fff416-f59 step 5/8 review: started
+2026-12-23T14:03:39.276Z workflow: job 57fff416-f59 step 5/8 review: finished
+2026-12-23T14:03:39.281Z workflow: job 57fff416-f59 step 6/8 publish: started
+2026-12-23T14:03:39.283Z workflow: job 57fff416-f59 step 6/8 publish: finished
+2026-12-23T14:03:39.288Z workflow: job 57fff416-f59 step 7/8 gate: started
+2026-12-23T14:03:39.289Z workflow: job 57fff416-f59 step 7/8 gate: finished
+2026-12-23T14:03:39.294Z workflow: job 57fff416-f59 step 8/8 settle: started
+2026-12-23T14:03:39.750Z settle: job 57fff416-f59: rejected — check: library tests failed: 24.22.2/bin/node]
+11: 0x8e2765 node::Start(int, char**) [/usr/local/share/nvm/versions/node/v24.22.2/bin/node]
+12: 0x73d03a4631ca  [/lib/x86_64-linux-gnu/libc.so.6]
+13: 0x73d03a46328b __libc_start_main [/lib/x86_64-linux-gnu/libc.so.6]
+14: 0x7f66be _start [/usr/local/share/nvm/versions/node/v24.22.2/bin/node]
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 402.601927
+
+✖ failing tests:
+
+test at test/libraries.test.js:84:1
+✖ simple-json-db set/get/has/delete round trip (1.482969ms)
+  Error: Error while writing to path "/tmp/libraries-test-iqjCrP/db.json": Error: ENOENT: no such file or directory, lstat '/tmp/libraries-test-iqjCrP/db.json'
+      at JSONdb.sync (/workspaces/night-crew/.worktrees/57fff416-f59/libraries/simple-json-db/index.js:222:11)
+      at JSONdb.set (/workspaces/night-crew/.worktrees/57fff416-f59/libraries/simple-json-db/index.js:103:54)
+      at file:///workspaces/night-crew/test/libraries.test.js:85:69
+      at inTemp (file:///workspaces/night-crew/test/libraries.test.js:18:22)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+
+2026-12-23T14:03:39.751Z workflow: job 57fff416-f59 step 8/8 settle: finished
+2026-12-23T14:03:45.784Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:06:50.360Z shift: still working: killing every library at every point of a save
+2026-12-23T14:06:55.660Z workflow: job 23839055-74a step 1/8 scout: started
+2026-12-23T14:06:59.390Z workflow: job 23839055-74a step 1/8 scout: finished
+2026-12-23T14:06:59.396Z workflow: job 23839055-74a step 2/8 prepare: started
+2026-12-23T14:06:59.408Z scout: chose simple-json-db:sync: Sync is the clearest data-loss issue: interrupted writes can make the existing data unreadable, with evidence at multiple truncation points.
+2026-12-23T14:06:59.765Z workflow: job 23839055-74a step 2/8 prepare: finished
+2026-12-23T14:06:59.775Z workflow: job 23839055-74a step 3/8 fix: started
+2026-12-23T14:07:54.054Z fixer: job 23839055-74a: Tirion finished its fix for simple-json-db (session sess_e299928fd49b8283)
+2026-12-23T14:07:54.054Z workflow: job 23839055-74a step 3/8 fix: finished
+2026-12-23T14:07:54.058Z workflow: job 23839055-74a step 4/8 check: started
+2026-12-23T14:07:56.916Z check: job 23839055-74a: 100 changed lines; tests passed; library attacks passed
+2026-12-23T14:07:56.917Z workflow: job 23839055-74a step 4/8 check: finished
+2026-12-23T14:07:56.923Z workflow: job 23839055-74a step 5/8 review: started
+2026-12-23T14:08:05.693Z workflow: job 23839055-74a step 5/8 review: finished
+2026-12-23T14:08:05.699Z workflow: job 23839055-74a step 6/8 publish: started
+2026-12-23T14:08:05.700Z reviewer: job 23839055-74a: rejected: The atomic replacement addresses torn writes, but does not preserve the full existing behavior. `resolveWriteTarget` follows only a symlink at the final path; if the path is reached through a symlinked parent directory, the temp file is created beside the unresolved target while rename uses that path, which can change permissions/behavior or fail. More importantly, async path-resolution and temp-path errors are now thrown on `nextTick` rather than reported through the prior write callback behavior, and async `existingMode(target)` runs outside error handling, so stat errors escape synchronously. The diff also changes replacement semantics for symlinks and does not preserve the old `EACCES`/path-wrapped error reporting in the async branch. Thus the required API, error-reporting, and symlink compatibility are not established.
+2026-12-23T14:08:05.702Z workflow: job 23839055-74a step 6/8 publish: finished
+2026-12-23T14:08:05.710Z workflow: job 23839055-74a step 7/8 gate: started
+2026-12-23T14:08:05.712Z workflow: job 23839055-74a step 7/8 gate: finished
+2026-12-23T14:08:05.719Z workflow: job 23839055-74a step 8/8 settle: started
+2026-12-23T14:08:06.229Z settle: job 23839055-74a: rejected — The atomic replacement addresses torn writes, but does not preserve the full existing behavior. `resolveWriteTarget` follows only a symlink at the final path; if the path is reached through a symlinked parent directory, the temp file is created beside the unresolved target while rename uses that path, which can change permissions/behavior or fail. More importantly, async path-resolution and temp-path errors are now thrown on `nextTick` rather than reported through the prior write callback behavior, and async `existingMode(target)` runs outside error handling, so stat errors escape synchronously. The diff also changes replacement semantics for symlinks and does not preserve the old `EACCES`/path-wrapped error reporting in the async branch. Thus the required API, error-reporting, and symlink compatibility are not established.
+2026-12-23T14:08:06.230Z workflow: job 23839055-74a step 8/8 settle: finished
+2026-12-23T14:08:12.380Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:11:55.751Z workflow: job b2b266ee-186 step 1/8 scout: started
+2026-12-23T14:12:00.347Z workflow: job b2b266ee-186 step 1/8 scout: finished
+2026-12-23T14:12:00.351Z workflow: job b2b266ee-186 step 2/8 prepare: started
+2026-12-23T14:12:00.359Z scout: chose simple-json-db:delete: It affects only the targeted delete operation, and its evidence includes loss of unrelated data. The node-persist candidates report unreadable files, while simple-json-db:sync has the same damage pattern across a broader operation.
+2026-12-23T14:12:00.760Z workflow: job b2b266ee-186 step 2/8 prepare: finished
+2026-12-23T14:12:00.767Z workflow: job b2b266ee-186 step 3/8 fix: started
+2026-12-23T14:13:09.054Z fixer: job b2b266ee-186: Tirion finished its fix for simple-json-db (session sess_62d9f5923e4b8dc5)
+2026-12-23T14:13:09.055Z workflow: job b2b266ee-186 step 3/8 fix: finished
+2026-12-23T14:13:09.059Z workflow: job b2b266ee-186 step 4/8 check: started
+2026-12-23T14:13:11.999Z check: job b2b266ee-186: 127 changed lines; tests passed; library attacks passed
+2026-12-23T14:13:12.000Z workflow: job b2b266ee-186 step 4/8 check: finished
+2026-12-23T14:13:12.007Z workflow: job b2b266ee-186 step 5/8 review: started
+2026-12-23T14:13:28.846Z workflow: job b2b266ee-186 step 5/8 review: finished
+2026-12-23T14:13:28.853Z workflow: job b2b266ee-186 step 6/8 publish: started
+2026-12-23T14:13:28.854Z reviewer: job b2b266ee-186: rejected: The atomic replacement changes symlink behavior when the input symlink points to another symlink: resolveWriteTarget follows only one link, so rename can replace the intermediate symlink instead of updating the ultimate file as the previous writeFile did. It also changes hard-link behavior by replacing the inode rather than writing to it, and async stringify errors are now thrown on nextTick instead of synchronously. These violate the requirement to preserve symlink and sync/async behavior.
+2026-12-23T14:13:28.854Z workflow: job b2b266ee-186 step 6/8 publish: finished
+2026-12-23T14:13:28.860Z workflow: job b2b266ee-186 step 7/8 gate: started
+2026-12-23T14:13:28.861Z workflow: job b2b266ee-186 step 7/8 gate: finished
+2026-12-23T14:13:28.866Z workflow: job b2b266ee-186 step 8/8 settle: started
+2026-12-23T14:13:29.343Z settle: job b2b266ee-186: rejected — The atomic replacement changes symlink behavior when the input symlink points to another symlink: resolveWriteTarget follows only one link, so rename can replace the intermediate symlink instead of updating the ultimate file as the previous writeFile did. It also changes hard-link behavior by replacing the inode rather than writing to it, and async stringify errors are now thrown on nextTick instead of synchronously. These violate the requirement to preserve symlink and sync/async behavior.
+2026-12-23T14:13:29.343Z workflow: job b2b266ee-186 step 8/8 settle: finished
+2026-12-23T14:13:35.395Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:16:50.362Z shift: still working: killing every library at every point of a save
+2026-12-23T14:16:55.762Z workflow: job 0955b825-866 step 1/8 scout: started
+2026-12-23T14:17:03.388Z workflow: job 0955b825-866 step 1/8 scout: finished
+2026-12-23T14:17:03.392Z workflow: job 0955b825-866 step 2/8 prepare: started
+2026-12-23T14:17:03.402Z scout: chose simple-json-db:sync: The evidence shows sync can lose data that was not being changed, making this the clearest and most useful issue to address.
+2026-12-23T14:17:03.818Z workflow: job 0955b825-866 step 2/8 prepare: finished
+2026-12-23T14:17:03.827Z workflow: job 0955b825-866 step 3/8 fix: started
+2026-12-23T14:17:52.595Z fixer: job 0955b825-866: Tirion finished its fix for simple-json-db (session sess_2654ae8eda02a680)
+2026-12-23T14:17:52.596Z workflow: job 0955b825-866 step 3/8 fix: finished
+2026-12-23T14:17:52.600Z workflow: job 0955b825-866 step 4/8 check: started
+2026-12-23T14:17:55.377Z check: job 0955b825-866: 75 changed lines; tests passed; library attacks passed
+2026-12-23T14:17:55.377Z workflow: job 0955b825-866 step 4/8 check: finished
+2026-12-23T14:17:55.383Z workflow: job 0955b825-866 step 5/8 review: started
+2026-12-23T14:18:07.862Z workflow: job 0955b825-866 step 5/8 review: finished
+2026-12-23T14:18:07.868Z workflow: job 0955b825-866 step 6/8 publish: started
+2026-12-23T14:18:07.869Z reviewer: job 0955b825-866: rejected: Existing file permissions are not reliably preserved: the temp file is opened with the existing mode, but the process umask can remove permission bits before the atomic rename replaces the original. This changes the file's permissions, contrary to the stated requirement.
+2026-12-23T14:18:07.869Z workflow: job 0955b825-866 step 6/8 publish: finished
+2026-12-23T14:18:07.875Z workflow: job 0955b825-866 step 7/8 gate: started
+2026-12-23T14:18:07.876Z workflow: job 0955b825-866 step 7/8 gate: finished
+2026-12-23T14:18:07.882Z workflow: job 0955b825-866 step 8/8 settle: started
+2026-12-23T14:18:08.410Z settle: job 0955b825-866: rejected — Existing file permissions are not reliably preserved: the temp file is opened with the existing mode, but the process umask can remove permission bits before the atomic rename replaces the original. This changes the file's permissions, contrary to the stated requirement.
+2026-12-23T14:18:08.411Z workflow: job 0955b825-866 step 8/8 settle: finished
+2026-12-23T14:18:14.545Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:21:55.861Z workflow: job b92a327f-2da step 1/8 scout: started
+2026-12-23T14:22:04.731Z workflow: job b92a327f-2da step 1/8 scout: finished
+2026-12-23T14:22:04.737Z workflow: job b92a327f-2da step 2/8 prepare: started
+2026-12-23T14:22:04.745Z scout: chose node-persist:setItem: It has the same clear data-loss evidence as updateItem and is the more direct write operation to investigate.
+2026-12-23T14:22:05.101Z workflow: job b92a327f-2da step 2/8 prepare: finished
+2026-12-23T14:22:05.108Z workflow: job b92a327f-2da step 3/8 fix: started
+2026-12-23T14:22:36.337Z fixer: job b92a327f-2da: Tirion finished its fix for node-persist (session sess_13f930d42ca82021)
+2026-12-23T14:22:36.338Z workflow: job b92a327f-2da step 3/8 fix: finished
+2026-12-23T14:22:36.341Z workflow: job b92a327f-2da step 4/8 check: started
+2026-12-23T14:22:36.371Z workflow: job b92a327f-2da step 4/8 check: finished
+2026-12-23T14:22:36.376Z workflow: job b92a327f-2da step 5/8 review: started
+2026-12-23T14:22:36.377Z workflow: job b92a327f-2da step 5/8 review: finished
+2026-12-23T14:22:36.382Z workflow: job b92a327f-2da step 6/8 publish: started
+2026-12-23T14:22:36.383Z workflow: job b92a327f-2da step 6/8 publish: finished
+2026-12-23T14:22:36.388Z workflow: job b92a327f-2da step 7/8 gate: started
+2026-12-23T14:22:36.389Z workflow: job b92a327f-2da step 7/8 gate: finished
+2026-12-23T14:22:36.392Z workflow: job b92a327f-2da step 8/8 settle: started
+2026-12-23T14:22:36.903Z settle: job b92a327f-2da: rejected — diff violates path/size guardrails
+2026-12-23T14:22:36.903Z workflow: job b92a327f-2da step 8/8 settle: finished
+2026-12-23T14:22:42.923Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:26:50.410Z shift: still working: killing every library at every point of a save
+2026-12-23T14:26:55.869Z workflow: job 023e3410-231 step 1/8 scout: started
+2026-12-23T14:27:03.273Z workflow: job 023e3410-231 step 1/8 scout: finished
+2026-12-23T14:27:03.278Z workflow: job 023e3410-231 step 2/8 prepare: started
+2026-12-23T14:27:03.287Z scout: chose node-persist:setItem: It has clear evidence of data loss in 3 of 5 kill scenarios, and selecting one representative avoids duplicating the same underlying file-write issue reported for updateItem.
+2026-12-23T14:27:03.676Z workflow: job 023e3410-231 step 2/8 prepare: finished
+2026-12-23T14:27:03.684Z workflow: job 023e3410-231 step 3/8 fix: started
+2026-12-23T14:28:00.173Z fixer: job 023e3410-231: Tirion finished its fix for node-persist (session sess_20da075d7cbd3e2f)
+2026-12-23T14:28:00.174Z workflow: job 023e3410-231 step 3/8 fix: finished
+2026-12-23T14:28:00.178Z workflow: job 023e3410-231 step 4/8 check: started
+2026-12-23T14:28:00.319Z workflow: job 023e3410-231 step 4/8 check: finished
+2026-12-23T14:28:00.329Z workflow: job 023e3410-231 step 5/8 review: started
+2026-12-23T14:28:33.420Z workflow: job 023e3410-231 step 5/8 review: finished
+2026-12-23T14:28:33.426Z workflow: job 023e3410-231 step 6/8 publish: started
+2026-12-23T14:28:33.429Z workflow: job 023e3410-231 step 6/8 publish: finished
+2026-12-23T14:28:33.442Z workflow: job 023e3410-231 step 7/8 gate: started
+2026-12-23T14:28:33.444Z workflow: job 023e3410-231 step 7/8 gate: finished
+2026-12-23T14:28:33.456Z workflow: job 023e3410-231 step 8/8 settle: started
+2026-12-23T14:28:33.948Z settle: job 023e3410-231: rejected — check: library tests failed: /usr/local/share/nvm/versions/node/v24.22.2/bin/node exited 1: /workspaces/night-crew/.worktrees/023e3410-231/libraries/node-persist/src/local-storage.js:458
+		}));
+		  ^
+
+SyntaxError: Unexpected token ')'
+    at wrapSafe (node:internal/modules/cjs/loader:1861:18)
+    at Module._compile (node:internal/modules/cjs/loader:1903:20)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspaces/night-crew/.worktrees/023e3410-231/libraries/node-persist/src/node-persist.js:6:22)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+
+Node.js v24.22.2
+✖ /workspaces/night-crew/test/libraries.test.js (56.509094ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.044499
+
+✖ failing tests:
+
+test at test/libraries.test.js:1:1
+✖ /workspaces/night-crew/test/libraries.test.js (56.509094ms)
+  'test failed'
+
+
+2026-12-23T14:28:33.948Z workflow: job 023e3410-231 step 8/8 settle: finished
+2026-12-23T14:28:40.091Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:31:55.936Z workflow: job bc5d8287-079 step 1/8 scout: started
+2026-12-23T14:32:02.144Z workflow: job bc5d8287-079 step 1/8 scout: finished
+2026-12-23T14:32:02.150Z workflow: job bc5d8287-079 step 2/8 prepare: started
+2026-12-23T14:32:02.159Z scout: chose node-persist:updateItem: Repeated kills during writeFile made the library unable to read the data, so this is a clear, reproducible data-loss issue.
+2026-12-23T14:32:02.558Z workflow: job bc5d8287-079 step 2/8 prepare: finished
+2026-12-23T14:32:02.564Z workflow: job bc5d8287-079 step 3/8 fix: started
+2026-12-23T14:32:59.949Z fixer: job bc5d8287-079: Tirion finished its fix for node-persist (session sess_e05e971b9abc342f)
+2026-12-23T14:32:59.949Z workflow: job bc5d8287-079 step 3/8 fix: finished
+2026-12-23T14:32:59.953Z workflow: job bc5d8287-079 step 4/8 check: started
+2026-12-23T14:33:02.323Z check: job bc5d8287-079: 62 changed lines; tests passed; library attacks passed
+2026-12-23T14:33:02.323Z workflow: job bc5d8287-079 step 4/8 check: finished
+2026-12-23T14:33:02.330Z workflow: job bc5d8287-079 step 5/8 review: started
+2026-12-23T14:33:18.541Z workflow: job bc5d8287-079 step 5/8 review: finished
+2026-12-23T14:33:18.547Z workflow: job bc5d8287-079 step 6/8 publish: started
+2026-12-23T14:33:18.548Z reviewer: job bc5d8287-079: rejected: The atomic-write approach addresses torn-file loss, but it can regress writes to files writable through group permissions: it unconditionally calls `chown` on the temporary file to match the existing file’s owner, which can fail with `EPERM` for an otherwise permitted writer. That changes error behavior and prevents the update. Preserve ownership when possible without making a failed `chown` fatal, or otherwise ensure this case remains writable.
+2026-12-23T14:33:18.549Z workflow: job bc5d8287-079 step 6/8 publish: finished
+2026-12-23T14:33:18.554Z workflow: job bc5d8287-079 step 7/8 gate: started
+2026-12-23T14:33:18.556Z workflow: job bc5d8287-079 step 7/8 gate: finished
+2026-12-23T14:33:18.561Z workflow: job bc5d8287-079 step 8/8 settle: started
+2026-12-23T14:33:19.083Z settle: job bc5d8287-079: rejected — The atomic-write approach addresses torn-file loss, but it can regress writes to files writable through group permissions: it unconditionally calls `chown` on the temporary file to match the existing file’s owner, which can fail with `EPERM` for an otherwise permitted writer. That changes error behavior and prevents the update. Preserve ownership when possible without making a failed `chown` fatal, or otherwise ensure this case remains writable.
+2026-12-23T14:33:19.084Z workflow: job bc5d8287-079 step 8/8 settle: finished
+2026-12-23T14:33:25.243Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:36:50.504Z shift: still working: killing every library at every point of a save
+2026-12-23T14:36:55.945Z workflow: job 9f743009-dd9 step 1/8 scout: started
+2026-12-23T14:37:02.958Z workflow: job 9f743009-dd9 step 1/8 scout: finished
+2026-12-23T14:37:02.962Z workflow: job 9f743009-dd9 step 2/8 prepare: started
+2026-12-23T14:37:02.970Z scout: chose node-persist:updateItem: Repeated kills during writeFile made the library unable to read the data in 3 of 5 tests, indicating a serious data-loss risk.
+2026-12-23T14:37:03.365Z workflow: job 9f743009-dd9 step 2/8 prepare: finished
+2026-12-23T14:37:03.372Z workflow: job 9f743009-dd9 step 3/8 fix: started
+2026-12-23T14:37:57.506Z fixer: job 9f743009-dd9: Tirion finished its fix for node-persist (session sess_a13ed964ce9e55dd)
+2026-12-23T14:37:57.508Z workflow: job 9f743009-dd9 step 3/8 fix: finished
+2026-12-23T14:37:57.515Z workflow: job 9f743009-dd9 step 4/8 check: started
+2026-12-23T14:37:59.760Z check: job 9f743009-dd9: 53 changed lines; tests passed; library attacks passed
+2026-12-23T14:37:59.761Z workflow: job 9f743009-dd9 step 4/8 check: finished
+2026-12-23T14:37:59.766Z workflow: job 9f743009-dd9 step 5/8 review: started
+2026-12-23T14:38:16.753Z workflow: job 9f743009-dd9 step 5/8 review: finished
+2026-12-23T14:38:16.758Z workflow: job 9f743009-dd9 step 6/8 publish: started
+2026-12-23T14:38:16.759Z reviewer: job 9f743009-dd9: rejected: The atomic replacement changes file ownership semantics. For an existing file, the temporary file is owned by the writing process; the code ignores `fs.chown` errors and proceeds to rename it over the original. A caller unable to restore the original owner can therefore silently change ownership, violating the requirement to preserve file permissions/metadata. The reported crash-loss improvement does not outweigh that behavior change.
+2026-12-23T14:38:16.759Z workflow: job 9f743009-dd9 step 6/8 publish: finished
+2026-12-23T14:38:16.765Z workflow: job 9f743009-dd9 step 7/8 gate: started
+2026-12-23T14:38:16.767Z workflow: job 9f743009-dd9 step 7/8 gate: finished
+2026-12-23T14:38:16.776Z workflow: job 9f743009-dd9 step 8/8 settle: started
+2026-12-23T14:38:17.283Z settle: job 9f743009-dd9: rejected — The atomic replacement changes file ownership semantics. For an existing file, the temporary file is owned by the writing process; the code ignores `fs.chown` errors and proceeds to rename it over the original. A caller unable to restore the original owner can therefore silently change ownership, violating the requirement to preserve file permissions/metadata. The reported crash-loss improvement does not outweigh that behavior change.
+2026-12-23T14:38:17.283Z workflow: job 9f743009-dd9 step 8/8 settle: finished
+2026-12-23T14:38:23.569Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:41:56.084Z workflow: job 0841782b-eaa step 1/8 scout: started
+2026-12-23T14:42:00.613Z workflow: job 0841782b-eaa step 1/8 scout: finished
+2026-12-23T14:42:00.624Z workflow: job 0841782b-eaa step 2/8 prepare: started
+2026-12-23T14:42:00.635Z scout: chose node-persist:updateItem: The issue reports repeated data loss during updateItem writes, including a zero-byte and two partial-write cases, making it the clearest and most serious candidate.
+2026-12-23T14:42:00.999Z workflow: job 0841782b-eaa step 2/8 prepare: finished
+2026-12-23T14:42:01.021Z workflow: job 0841782b-eaa step 3/8 fix: started
+2026-12-23T14:43:05.973Z fixer: job 0841782b-eaa: Tirion finished its fix for node-persist (session sess_e1ea96c9bb0fa322)
+2026-12-23T14:43:05.973Z workflow: job 0841782b-eaa step 3/8 fix: finished
+2026-12-23T14:43:05.977Z workflow: job 0841782b-eaa step 4/8 check: started
+2026-12-23T14:43:06.098Z workflow: job 0841782b-eaa step 4/8 check: finished
+2026-12-23T14:43:06.106Z workflow: job 0841782b-eaa step 5/8 review: started
+2026-12-23T14:43:14.548Z workflow: job 0841782b-eaa step 5/8 review: finished
+2026-12-23T14:43:14.553Z workflow: job 0841782b-eaa step 6/8 publish: started
+2026-12-23T14:43:14.554Z workflow: job 0841782b-eaa step 6/8 publish: finished
+2026-12-23T14:43:14.559Z workflow: job 0841782b-eaa step 7/8 gate: started
+2026-12-23T14:43:14.560Z workflow: job 0841782b-eaa step 7/8 gate: finished
+2026-12-23T14:43:14.565Z workflow: job 0841782b-eaa step 8/8 settle: started
+2026-12-23T14:43:15.047Z settle: job 0841782b-eaa: rejected — check: library tests failed: local/share/nvm/versions/node/v24.22.2/bin/node exited 1: /workspaces/night-crew/.worktrees/0841782b-eaa/libraries/node-persist/src/local-storage.js:451
+			};
+			^
+
+SyntaxError: missing ) after argument list
+    at wrapSafe (node:internal/modules/cjs/loader:1861:18)
+    at Module._compile (node:internal/modules/cjs/loader:1903:20)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.require (node:internal/modules/cjs/loader:1674:12)
+    at require (node:internal/modules/helpers:157:16)
+    at Object.<anonymous> (/workspaces/night-crew/.worktrees/0841782b-eaa/libraries/node-persist/src/node-persist.js:6:22)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+
+Node.js v24.22.2
+✖ /workspaces/night-crew/test/libraries.test.js (48.02683ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.298958
+
+✖ failing tests:
+
+test at test/libraries.test.js:1:1
+✖ /workspaces/night-crew/test/libraries.test.js (48.02683ms)
+  'test failed'
+
+
+2026-12-23T14:43:15.047Z workflow: job 0841782b-eaa step 8/8 settle: finished
+2026-12-23T14:43:21.306Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T14:43:35.369Z soak: round 1: 120 kills on simple-json-db setAsync, simple-json-db delete, simple-json-db sync: 54 lost — deterministic fallback
+2026-12-23T14:46:50.595Z shift: still working: resting before the next round
+2026-12-23T14:53:53.264Z soak: round 2: 120 kills on simple-json-db setAsync, simple-json-db delete, simple-json-db sync: 54 lost — These case IDs are in the supplied history and known list.
+2026-12-23T14:56:50.696Z shift: still working: resting before the next round
+2026-12-23T15:04:26.164Z soak: round 3: 320 kills on jsonfile writeFile, jsonfile writeFileSync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 68 lost — The two history entries repeat the same three cases; choose other known case IDs.
+2026-12-23T15:06:50.796Z shift: still working: resting before the next round
+2026-12-23T15:14:41.665Z soak: round 4: 40 kills on simple-json-db set: 16 lost — This known case has not appeared in the supplied history.
+2026-12-23T15:16:50.866Z shift: still working: resting before the next round
+2026-12-23T15:25:16.312Z soak: round 5: 320 kills on jsonfile writeFile, jsonfile writeFileSync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 68 lost — This set had the highest kills in the supplied history (320).
+2026-12-23T15:26:50.944Z shift: still working: resting before the next round
+2026-12-23T15:36:00.060Z soak: round 6: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 128 lost — This set had the highest kills in the supplied history (320), with 68 lost.
+2026-12-23T15:36:50.988Z shift: still working: resting before the next round
+2026-12-23T15:46:48.622Z soak: round 7: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 136 lost — Case 6 has the highest reported kills (480) and includes only known case IDs.
+2026-12-23T15:46:50.992Z shift: still working: resting before the next round
+2026-12-23T15:56:50.994Z shift: still working: killing the libraries at random moments, round 8
+2026-12-23T15:57:31.095Z soak: round 8: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 112 lost — This known set achieved the highest recorded kills (480) in history.
+2026-12-23T16:06:51.093Z shift: still working: resting before the next round
+2026-12-23T16:08:08.673Z soak: round 9: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 168 lost — This full known set appeared in rounds 6–8 and yielded the highest kills (480), consistently outperforming smaller sets.
+2026-12-23T16:16:51.174Z shift: still working: resting before the next round
+2026-12-23T16:18:46.726Z soak: round 10: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 120 lost — This full set achieved the highest recorded kills (480) in cases 6–9.
+2026-12-23T16:26:51.258Z shift: still working: resting before the next round
+2026-12-23T16:29:25.260Z soak: round 11: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 104 lost — These known cases appeared together in the most recent history and had the highest recorded kills (480).
+2026-12-23T16:36:51.265Z shift: still working: resting before the next round
+2026-12-23T16:40:04.522Z soak: round 12: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 128 lost — The full set was repeatedly used in rounds 6–11 and is entirely within the known case IDs.
+2026-12-23T16:46:51.294Z shift: still working: resting before the next round
+2026-12-23T16:50:46.317Z soak: round 13: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 144 lost — These are the known case IDs repeatedly selected in the most recent history entries.
+2026-12-23T16:56:51.394Z shift: still working: resting before the next round
+2026-12-23T17:01:25.552Z soak: round 14: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 160 lost — These are the supplied known case IDs, and they were consistently selected in the recent history.
+2026-12-23T17:06:51.483Z shift: still working: resting before the next round
+2026-12-23T17:12:05.685Z soak: round 15: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 160 lost — These are the known case IDs repeated across the supplied history, and they achieved the highest recorded kills.
+2026-12-23T17:16:51.571Z shift: still working: resting before the next round
+2026-12-23T17:22:45.623Z soak: round 16: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 176 lost — All 12 known case IDs appear in every history entry; selecting the full repeated set preserves the established coverage.
+2026-12-23T17:26:51.658Z shift: still working: resting before the next round
+2026-12-23T17:33:27.247Z soak: round 17: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 160 lost — These are the known case IDs used consistently across the supplied history, with 480 kills in every run.
+2026-12-23T17:36:51.750Z shift: still working: resting before the next round
+2026-12-23T17:44:06.536Z soak: round 18: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 120 lost — These are the known case IDs repeated in every supplied history entry.
+2026-12-23T17:46:51.762Z shift: still working: resting before the next round
+2026-12-23T17:54:47.778Z soak: round 19: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 112 lost — These are the only known cases, and they were used in every supplied history entry; each run recorded 480 kills.
+2026-12-23T17:56:51.846Z shift: still working: resting before the next round
+2026-12-23T18:05:30.911Z soak: round 20: 480 kills on jsonfile writeFile, jsonfile writeFileSync, simple-json-db set, simple-json-db setAsync, simple-json-db delete, simple-json-db sync, data-store set, data-store del, data-store writeFile, node-persist setItem, node-persist updateItem, node-persist removeItem: 120 lost — This exact set was used in every supplied history entry and consistently achieved 480 kills.
+2026-12-23T18:06:51.897Z shift: still working: resting before the next round
+2026-12-23T18:12:55.146Z breaker: attacked main at every kill point: 22 of 66 kills lost data
+2026-12-23T18:12:55.147Z shift: shift ended 2026-12-23T12-06-49-391Z
+2026-12-23T18:12:57.757Z shift: morning report written
